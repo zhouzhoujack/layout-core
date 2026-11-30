@@ -31,7 +31,8 @@ find_package(layout-core REQUIRED COMPONENTS utils data db-io io)
 find_package(pybind11 CONFIG REQUIRED)
 
 pybind11_add_module(layout_core
-    bindings.cpp
+    layout_core.cpp
+    module.cpp
 )
 
 target_link_libraries(layout_core PRIVATE
