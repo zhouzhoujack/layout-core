@@ -9,11 +9,15 @@
 
 ./run_smoke_test.sh          # 只跑冒烟测试（前提：已经 ./compile.sh --python）
 ./run_smoke_test.sh -k info -v          # 其余参数原样传给 pytest
+./run_smoke_test.sh --basetemp /tmp/t   # 临时目录改到 /tmp/t（默认 out/smoke_test）
 LAYOUTCORE_PREFIX=/path/to/prefix ./run_smoke_test.sh   # 指定别的安装目录
 ```
 
 `run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test`；
 没设 `PYTHONPATH` 时，`conftest.py` 也会退回仓库根下的 `layout-core_0_1_0/python`。
+
+临时目录默认在仓库内 `out/smoke_test/`（已 gitignore），跑完可以直接看每个用例生成的 GDS/OAS；
+每次运行前 `run_smoke_test.sh` 会先清空该目录（不用手动删）。
 
 ## 约定
 
