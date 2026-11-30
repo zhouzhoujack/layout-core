@@ -6,12 +6,16 @@
 #           src/util/（→ libutils.so）、src/util/test/（ut_utils）、
 #           src/geo/（→ libdb-io.so）、src/geo/test/（ut_geo）、
 #           demo/（独立工程，纯可执行 demo，演示如何用 lib/ 与 include/）
+#           python/（独立工程，pybind11 绑定 layout_core，供 AT 调用）
+#           smoke_test/（pybind11 绑定的冒烟测试，pytest 用例）
+#           run_smoke_test.sh（单独跑冒烟测试）
 #
 # 用法：
 #   ./compile.sh                                    # 默认 Debug，产物在 ./layout-core_0_1_0
 #   ./compile.sh --release                          # Release 构建
 #   ./compile.sh --test                             # 构建后跑 ctest 单元测试
 #   ./compile.sh --demo                             # 构建并运行 demo/ 示例程序
+#   ./compile.sh --python                           # 构建并测试 python/ 绑定（需已安装 pybind11）
 #
 # 产物目录（<dir>/lib/*.so + <dir>/include/*.h + <dir>/lib/cmake/layout-core）：
 #   ./compile.sh --path /tmp/out                    # 精确输出到 /tmp/out
@@ -34,6 +38,7 @@ usage() {
   --release | --debug    构建类型（默认 Debug）
   --test                 构建后运行 ctest
   --demo                 构建并运行 demo/
+  --python               构建并测试 python/ 绑定（pytest smoke_test/）
   --ver <x.y.z>          版本号（默认 0.1.0），决定 layout-core_<ver> 目录名
   --path <dir>           精确指定产物目录（优先级最高）
   -h, --help             显示本帮助
@@ -51,6 +56,7 @@ EOF
 build_type="Debug"
 run_tests=0
 run_demo=0
+run_python=0
 version="0.1.0"
 out_path=""
 third_party_dir=""
@@ -62,6 +68,7 @@ while [[ $# -gt 0 ]]; do
         --debug)   build_type="Debug";   shift ;;
         --test)    run_tests=1; shift ;;
         --demo)    run_demo=1; shift ;;
+        --python)  run_python=1; shift ;;
         --ver)
             if [[ $# -lt 2 ]]; then
                 echo "compile.sh: --ver 需要一个版本号，如 --ver 1.2.3" >&2
@@ -153,4 +160,23 @@ if [[ "${run_demo}" == "1" ]]; then
     cmake --build build-demo -j3
     echo
     ./build-demo/layout-core-demo
+fi
+
+# Python 绑定：python/ 同样只消费安装好的 layout-core 包（pybind11）
+if [[ "${run_python}" == "1" ]]; then
+    echo
+    echo "构建并测试 python 绑定 ..."
+    pybind11_dir="$(python3 -m pybind11 --cmakedir)"
+    rm -rf build-python
+    cmake -S python -B build-python \
+        -DCMAKE_BUILD_TYPE="${build_type}" \
+        -DCMAKE_PREFIX_PATH="${stage_root}" \
+        -Dlayout-core_DIR="${stage_root}/lib/cmake/layout-core" \
+        -Dpybind11_DIR="${pybind11_dir}" > /dev/null
+    cmake --build build-python -j3
+    cmake --install build-python --prefix "${stage_root}" > /dev/null
+    echo
+    echo "  python:  ${stage_root}/python/layout_core*.so"
+    # 冒烟测试：统一走 run_smoke_test.sh，prefix 指向本次安装目录
+    LAYOUTCORE_PREFIX="${stage_root}" ./run_smoke_test.sh
 fi

@@ -2,9 +2,10 @@
 # layout-io —— 构建产物 / IDE 临时文件
 # ---------------------------------------------------------------------------
 
-# CMake 构建目录（compile.sh 生成 build/、build-demo/）
+# CMake 构建目录（compile.sh 生成 build/、build-demo/、build-python/）
 /build/
 /build-demo/
+/build-python/
 /out/
 cmake-build-*/
 
@@ -54,3 +55,8 @@ Testing/
 .idea/
 .cache/
 .clangd/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc

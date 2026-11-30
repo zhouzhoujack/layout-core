@@ -1,0 +1,23 @@
+# smoke_test
+
+`layout_core` Python 绑定的冒烟测试（**pytest**），一个场景一个文件（`test_*.py`）。
+
+## 运行
+
+```bash
+./compile.sh --python        # 构建 + 安装到 layout-core_0_1_0/{lib,include,python}，然后跑冒烟测试
+
+./run_smoke_test.sh          # 只跑冒烟测试（前提：已经 ./compile.sh --python）
+./run_smoke_test.sh -k info -v          # 其余参数原样传给 pytest
+LAYOUTCORE_PREFIX=/path/to/prefix ./run_smoke_test.sh   # 指定别的安装目录
+```
+
+`run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test`；
+没设 `PYTHONPATH` 时，`conftest.py` 也会退回仓库根下的 `layout-core_0_1_0/python`。
+
+## 约定
+
+- 只依赖已安装的 `layout_core` 模块（`PYTHONPATH=<prefix>/python`），不 import 仓库里的 C++ 源码。
+- 用例用 `tmp_path` 放临时版图文件，不要在仓库里留产物。
+- 文件命名 `test_*.py`、函数命名 `test_*`，失败用 `assert` / `pytest.raises`。
+- 公共 fixture（如 `sample_gds`）放对应 `test_*.py` 顶部，跨文件共享的放 `conftest.py`。
