@@ -21,3 +21,12 @@ LAYOUTCORE_PREFIX=/path/to/prefix ./run_smoke_test.sh   # 指定别的安装目�
 - 用例用 `tmp_path` 放临时版图文件，不要在仓库里留产物。
 - 文件命名 `test_*.py`、函数命名 `test_*`，失败用 `assert` / `pytest.raises`。
 - 公共 fixture（如 `sample_gds`）放对应 `test_*.py` 顶部，跨文件共享的放 `conftest.py`。
+- 第三方依赖（如 `gdstk`）需显式安装，测试里直接 `import`。
+
+## 用例与依赖
+
+| 文件 | 覆盖 | 额外依赖 |
+| --- | --- | --- |
+| `test_layout_core.py` | `write_sample` / `layout_info` / `shape_counts` 基本往返 | — |
+| `test_demo.py` | 原 demo 的“用户旅程” | — |
+| `test_oas_to_gds.py` | OAS→GDS 转换结果与 gdstk 一致（逐层 XOR 残差为 0 + 元数据） | `pip install gdstk` |

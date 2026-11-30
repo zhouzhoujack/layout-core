@@ -24,6 +24,7 @@
 #include "geoSaveLayoutOptions.h"
 #include "geoShapes.h"
 #include "geoWriter.h"
+#include "detail/utilsException.h"
 #include "utilsStream.h"
 
 namespace py = pybind11;
@@ -96,6 +97,29 @@ py::dict layout_info (const std::string &path)
 }
 
 // ---------------------------------------------------------------------------
+// 格式转换：读入 src（GDS2 / OASIS 由内容自动识别），写出到 dst
+// （目标格式由 dst 的扩展名决定，如 .gds / .oas）
+//
+// 典型用途：OAS -> GDS 导出，与 gdstk 等工具的结果做对比。
+// ---------------------------------------------------------------------------
+void convert (const std::string &src, const std::string &dst)
+{
+  geo::InputStream in (src);
+  geo::Reader reader (in);
+
+  geo::Layout layout;
+  geo::LoadLayoutOptions load_options;
+  reader.read (layout, load_options);
+
+  geo::SaveLayoutOptions save_options;
+  save_options.set_format_from_filename (dst);
+
+  geo::OutputStream out (dst, geo::OutputStream::OM_Plain);
+  geo::Writer writer (save_options);
+  writer.write (layout, out);
+}
+
+// ---------------------------------------------------------------------------
 // 统计某个单元的每层图形数（同 demo/demoCase.cpp 第 4 步的遍历方式）
 //
 //   { "<layer props>": count, ... }   cell_name 不存在时返回空 dict
@@ -134,6 +158,19 @@ PYBIND11_MODULE(layout_core, m)
 {
   m.doc () = "layout-core 的 Python 绑定（供 AT 自动化测试使用）";
 
+  // geo::Exception 不继承 std::exception，pybind 默认会报 "Caught an unknown exception"；
+  // 这里翻译成带 message 的 LayoutCoreError，AT 里能看到具体原因。
+  static py::exception<geo::Exception> layout_core_error (m, "LayoutCoreError");
+  py::register_exception_translator ([] (std::exception_ptr p) {
+      try {
+        if (p) {
+          std::rethrow_exception (p);
+        }
+      } catch (const geo::Exception &ex) {
+        layout_core_error (ex.msg ().c_str ());
+      }
+  });
+
   m.def ("write_sample", &write_sample, py::arg ("path"),
          "写出示例版图（1/0 两个方块，2/0 一个方块）");
 
@@ -142,4 +179,7 @@ PYBIND11_MODULE(layout_core, m)
 
   m.def ("shape_counts", &shape_counts, py::arg ("path"), py::arg ("cell_name"),
          "统计指定单元每层的图形数，返回 {层属性: 数量}");
+
+  m.def ("convert", &convert, py::arg ("src"), py::arg ("dst"),
+         "读入 src（GDS2/OASIS 自动识别）并写出到 dst（格式由扩展名决定）");
 }
