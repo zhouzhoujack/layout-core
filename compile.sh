@@ -11,8 +11,9 @@
 #           run_smoke_test.sh（单独跑冒烟测试）
 #
 # 用法：
-#   ./compile.sh                                    # 默认 Debug，产物在 ./layout-core_0_1_0
+#   ./compile.sh                                    # 默认 Release，产物在 ./layout-core_0_1_0
 #   ./compile.sh --release                          # Release 构建
+#   ./compile.sh --debug                            # Debug 构建
 #   ./compile.sh --test                             # 构建后跑 ctest 单元测试
 #   ./compile.sh --demo                             # 构建并运行 demo/ 示例程序
 #   ./compile.sh --python                           # 构建并测试 python/ 绑定（需已安装 pybind11）
@@ -35,7 +36,7 @@ usage() {
     cat <<'EOF'
 用法: ./compile.sh [选项] [third_party_dir]
 
-  --release | --debug    构建类型（默认 Debug）
+  --release | --debug    构建类型（默认 Release）
   --test                 构建后运行 ctest
   --demo                 构建并运行 demo/
   --python               构建并测试 python/ 绑定（pytest smoke_test/）
@@ -53,7 +54,7 @@ usage() {
 EOF
 }
 
-build_type="Debug"
+build_type="Release"
 run_tests=0
 run_demo=0
 run_python=0
