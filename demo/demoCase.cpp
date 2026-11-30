@@ -44,10 +44,15 @@ const std::string kFile = "/tmp/layoutio_demo.gds";
 namespace demo
 {
 
+const char *sample_file ()
+{
+    return kFile.c_str ();
+}
+
 // ---------------------------------------------------------------------------
 // 1) 生成示例版图：1/0 放两个方框，2/0 放一个（相距很远，便于后面区分）
 // ---------------------------------------------------------------------------
-void DemoCase::write_sample_layout ()
+void WriteSampleLayout::run (const std::string &file)
 {
     geo::Layout layout;
     layout.dbu (0.001);
@@ -62,13 +67,13 @@ void DemoCase::write_sample_layout ()
     layout.cell (top).shapes (layer2).insert (geo::Box (1000, 1000, 1100, 1100));
 
     geo::SaveLayoutOptions options;
-    options.set_format_from_filename (kFile);
+    options.set_format_from_filename (file);
 
-    geo::OutputStream stream (kFile, geo::OutputStream::OM_Plain);
+    geo::OutputStream stream (file, geo::OutputStream::OM_Plain);
     geo::Writer writer (options);
     writer.write (layout, stream);
 
-    LOGI << "[1] 已写出 " << kFile
+    LOGI << "[1] 已写出 " << file
          << "，cells=" << layout.cells () << " layers=" << layout.layers ();
 }
 
@@ -100,9 +105,9 @@ void DemoCase::boolean_operations ()
 // ---------------------------------------------------------------------------
 // 3) 读回整个版图
 // ---------------------------------------------------------------------------
-void DemoCase::read_whole_layout ()
+void ReadWholeLayout::run (const std::string &file)
 {
-    geo::InputStream stream (kFile);
+    geo::InputStream stream (file);
     geo::Reader reader (stream);
 
     geo::Layout layout;
@@ -278,9 +283,9 @@ void DemoCase::run ()
 {
     std::remove (kFile.c_str ());
 
-    write_sample_layout ();
+    WriteSampleLayout ().run (kFile);
     boolean_operations ();
-    read_whole_layout ();
+    ReadWholeLayout ().run (kFile);
     partial_load ();
     clip_and_dump ("/home/hz/test-files/polygons.gds");
 

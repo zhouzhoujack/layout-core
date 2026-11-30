@@ -1,7 +1,8 @@
 // ===========================================================================
 // layout-core demo —— 入口
 //
-// 演示代码在 demoCase.cpp（demo::DemoCase），这里只负责初始化日志并调用。
+// 只跑两个 demo case：写示例版图（WriteSampleLayout） + 读回（ReadWholeLayout）。
+// 完整五步流程见 demoCase.cpp 的 demo::DemoCase::run ()。
 // 编译：见 demo/CMakeLists.txt（或直接 ./compile.sh --demo）
 // ===========================================================================
 
@@ -14,8 +15,11 @@ int main (int argc, char **argv)
     (void) argc;
     (void) argv;
 
+    const char *file = demo::sample_file ();
+
     LOGI << "layout-core demo 开始";
-    demo::DemoCase ().run ();
+    demo::WriteSampleLayout ().run (file);
+    demo::ReadWholeLayout ().run (file);
     LOGI << "layout-core demo 结束";
 
     return 0;
