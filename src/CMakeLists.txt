@@ -70,6 +70,7 @@ set(LAYOUTCORE_PUBLIC_HEADERS
     geoShapes.h
     geoStreamLayers.h
     geoWriter.h
+    utilsStream.h
 )
 
 file(GLOB_RECURSE LAYOUTCORE_ALL_HEADERS CONFIGURE_DEPENDS
