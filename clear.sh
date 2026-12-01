@@ -8,6 +8,7 @@
 #   lib/          编译产物 *.so
 #   include/      平铺暂存的头文件
 #   layout-core_*/  ./compile.sh --ver <x.y.z> 生成的版本目录
+#   layout-core_*.tar.gz  ./compile.sh --tar 生成的压缩包
 #
 # 用法：
 #   ./clear.sh              清理上述全部内容
@@ -38,6 +39,9 @@ for d in build build-* lib include layout-core_*; do
     # 没有匹配项时通配符会原样返回，靠 -d 判断过滤掉
     [[ -d "${d}" ]] && targets+=("${d}")
 done
+for f in layout-core_*.tar.gz; do
+    [[ -f "${f}" ]] && targets+=("${f}")
+done
 
 if [[ ${#targets[@]} -eq 0 ]]; then
     echo "没有需要清理的内容。"
@@ -45,11 +49,16 @@ if [[ ${#targets[@]} -eq 0 ]]; then
 fi
 
 for t in "${targets[@]}"; do
+    if [[ -d "${t}" ]]; then
+        label="${t}/"
+    else
+        label="${t}"
+    fi
     if [[ "${dry_run}" == "1" ]]; then
-        echo "  [dry-run] rm -rf ${t}/"
+        echo "  [dry-run] rm -rf ${label}"
     else
         rm -rf "${t}"
-        echo "  已删除 ${t}/"
+        echo "  已删除 ${label}"
     fi
 done
 

@@ -18,6 +18,8 @@
 #   ./compile.sh --test                             # 构建后跑 ctest 单元测试
 #   ./compile.sh --demo                             # 构建并运行 demo/ 示例程序
 #   ./compile.sh --python                           # 构建并测试 python/ 绑定（需已安装 pybind11）
+#   ./compile.sh --tar                              # 构建并打包成 ./layout-core_<ver>.tar.gz
+#   ./compile.sh --tar-out /tmp/lc.tar.gz           # 打包到指定路径
 #
 # 产物目录（<dir>/lib/*.so + <dir>/include/*.h + <dir>/lib/cmake/layout-core）：
 #   ./compile.sh --path /tmp/out                    # 精确输出到 /tmp/out
@@ -41,6 +43,8 @@ usage() {
   --test                 构建后运行 ctest
   --demo                 构建并运行 demo/
   --python               构建并测试 python/ 绑定（pytest smoke_test/ at_test/）
+  --tar                  构建后把安装目录打成 <repo>/layout-core_<ver>.tar.gz
+  --tar-out <file>       打包输出路径（隐含 --tar）
   --ver <x.y.z>          版本号（默认 0.1.0），决定 layout-core_<ver> 目录名
   --path <dir>           精确指定产物目录（优先级最高）
   -h, --help             显示本帮助
@@ -59,6 +63,8 @@ build_type="Release"
 run_tests=0
 run_demo=0
 run_python=0
+run_tar=0
+tar_out=""
 version="0.1.0"
 out_path=""
 third_party_dir=""
@@ -71,6 +77,14 @@ while [[ $# -gt 0 ]]; do
         --test)    run_tests=1; shift ;;
         --demo)    run_demo=1; shift ;;
         --python)  run_python=1; shift ;;
+        --tar)     run_tar=1; shift ;;
+        --tar-out)
+            if [[ $# -lt 2 ]]; then
+                echo "compile.sh: --tar-out 需要一个文件路径，如 --tar-out /tmp/lc.tar.gz" >&2
+                exit 1
+            fi
+            run_tar=1; tar_out="$2"; shift 2 ;;
+        --tar-out=*) run_tar=1; tar_out="${1#--tar-out=}"; shift ;;
         --ver)
             if [[ $# -lt 2 ]]; then
                 echo "compile.sh: --ver 需要一个版本号，如 --ver 1.2.3" >&2
@@ -134,6 +148,15 @@ else
     cmake --build build -j3
 fi
 
+# 安装前清掉上一次的产物子目录（只删 lib/include/bin/python，避开用户其它内容），
+# 否则 Debug/Release 的 cmake 配置副本、已删除的头文件等会残留在前缀里。
+# 仓库根作为前缀时尤其危险（python/ 是源码目录），直接跳过。
+if [[ -d "${stage_root}" && "${stage_root}" != "$(pwd)" ]]; then
+    for sub in lib include bin python; do
+        rm -rf "${stage_root:?}/${sub}"
+    done
+fi
+
 # cmake --install 的相对 --prefix 会按构建目录解析，前面已统一成绝对路径
 cmake --install build --prefix "${stage_root}" > /dev/null
 
@@ -182,4 +205,19 @@ if [[ "${run_python}" == "1" ]]; then
     echo "  python:  ${stage_root}/python/layout_core*.so"
     # 冒烟测试：统一走 smoke_test/run_smoke_test.sh，prefix 指向本次安装目录
     LAYOUTCORE_PREFIX="${stage_root}" ./smoke_test/run_smoke_test.sh
+fi
+
+# 打包：把安装目录整体压成 tar.gz（顶层目录名 = 安装目录名）。
+# 放在最后，保证 --python 装进去的模块也包含在包里。
+if [[ "${run_tar}" == "1" ]]; then
+    if [[ -z "${tar_out}" ]]; then
+        tar_out="${PWD}/${pkg_dir}.tar.gz"
+    elif [[ "${tar_out}" != /* ]]; then
+        tar_out="${PWD}/${tar_out}"
+    fi
+    mkdir -p "$(dirname "${tar_out}")"
+    rm -f "${tar_out}"
+    tar -czf "${tar_out}" -C "$(dirname "${stage_root}")" "$(basename "${stage_root}")"
+    echo
+    echo "packaged: ${tar_out} ($(du -h "${tar_out}" | cut -f1))"
 fi
