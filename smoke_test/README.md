@@ -2,21 +2,23 @@
 
 `layout_core` Python 绑定的冒烟测试（**pytest**），一个场景一个文件（`test_*.py`）。
 
+> 需要外部基准库（如 `gdstk`）的对比类用例放在 `at_test/`。
+
 ## 运行
 
 ```bash
-./compile.sh --python        # 构建 + 安装到 layout-core_0_1_0/{lib,include,python}，然后跑冒烟测试
+./compile.sh --python        # 构建 + 安装到 layout-core_0_1_0/{lib,include,python}，然后跑测试
 
-./run_smoke_test.sh          # 只跑冒烟测试（前提：已经 ./compile.sh --python）
-./run_smoke_test.sh -k info -v          # 其余参数原样传给 pytest
-./run_smoke_test.sh --basetemp /tmp/t   # 临时目录改到 /tmp/t（默认 out/smoke_test）
-LAYOUTCORE_PREFIX=/path/to/prefix ./run_smoke_test.sh   # 指定别的安装目录
+./smoke_test/run_smoke_test.sh          # 跑 smoke_test/ 和 at_test/（前提：已经 ./compile.sh --python）
+./smoke_test/run_smoke_test.sh -k info -v          # 其余参数原样传给 pytest
+./smoke_test/run_smoke_test.sh --basetemp /tmp/t   # 临时目录改到 /tmp/t（默认 out/pytest）
+LAYOUTCORE_PREFIX=/path/to/prefix ./smoke_test/run_smoke_test.sh   # 指定别的安装目录
 ```
 
-`run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test`；
-没设 `PYTHONPATH` 时，`conftest.py` 也会退回仓库根下的 `layout-core_0_1_0/python`。
+`run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test at_test`；
+没设 `PYTHONPATH` 时，本目录的 `conftest.py` 也会退回默认安装目录 `layout-core_0_1_0/python`。
 
-临时目录默认在仓库内 `out/smoke_test/`（已 gitignore），跑完可以直接看每个用例生成的 GDS/OAS；
+临时目录默认在仓库内 `out/pytest/`（已 gitignore），跑完可以直接看每个用例生成的 GDS/OAS；
 每次运行前 `run_smoke_test.sh` 会先清空该目录（不用手动删）。
 
 ## 约定
@@ -33,4 +35,3 @@ LAYOUTCORE_PREFIX=/path/to/prefix ./run_smoke_test.sh   # 指定别的安装目�
 | --- | --- | --- |
 | `test_layout_core.py` | `write_sample` / `layout_info` / `shape_counts` 基本往返 | — |
 | `test_demo.py` | 原 demo 的“用户旅程” | — |
-| `test_oas_to_gds.py` | OAS→GDS 转换结果与 gdstk 一致（逐层 XOR 残差为 0 + 元数据） | `pip install gdstk` |

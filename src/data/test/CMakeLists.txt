@@ -11,3 +11,6 @@ target_link_libraries(ut_data PRIVATE
 )
 
 add_test(NAME ut_data COMMAND ut_data)
+
+# 同时安装到 <prefix>/bin
+layoutcore_install_test(ut_data)

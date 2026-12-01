@@ -4,11 +4,11 @@
 #
 # 前置：先构建并安装绑定（./compile.sh --python，或手动 cmake --install）
 #
-# 用法：
-#   ./run_smoke_test.sh                       # 跑 smoke_test/ 全部用例
-#   ./run_smoke_test.sh -k layout_info        # 其余参数原样传给 pytest
-#   ./run_smoke_test.sh -v smoke_test/test_demo.py
-#   ./run_smoke_test.sh --basetemp /tmp/t     # 临时目录改到 /tmp/t（默认 out/smoke_test）
+# 用法（在仓库根目录执行）：
+#   ./smoke_test/run_smoke_test.sh                    # 跑 smoke_test/ 和 at_test/ 全部用例
+#   ./smoke_test/run_smoke_test.sh -k layout_info     # 其余参数原样传给 pytest
+#   ./smoke_test/run_smoke_test.sh -v smoke_test/test_demo.py
+#   ./smoke_test/run_smoke_test.sh --basetemp /tmp/t  # 临时目录改到 /tmp/t（默认 out/pytest）
 #
 # 环境变量：
 #   LAYOUTCORE_PREFIX   安装目录（默认 <repo>/layout-core_0_1_0）
@@ -18,18 +18,19 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-用法: ./run_smoke_test.sh [pytest 参数...]
+用法: ./smoke_test/run_smoke_test.sh [pytest 参数...]
 
-  --basetemp <dir>   指定 pytest 的临时目录根（默认 out/smoke_test，相对路径按仓库根解析）；
+  --basetemp <dir>   指定 pytest 的临时目录根（默认 out/pytest，相对路径按仓库根解析）；
                      每次运行前会先清空该目录
   -h, --help         显示本帮助
 
-其余参数（-k / -v / 测试文件路径 ...）原样传给 pytest。
+默认跑 smoke_test/ 与 at_test/；其余参数（-k / -v / 测试文件路径 ...）原样传给 pytest。
 环境变量: LAYOUTCORE_PREFIX=<安装目录>  PYTHON=<解释器>
 EOF
 }
 
-cd "$(dirname "$0")"
+# 脚本在 smoke_test/ 下，切到仓库根再解析 smoke_test / at_test 及 out/
+cd "$(dirname "$0")/.."
 
 python_bin="${PYTHON:-python3}"
 prefix="${LAYOUTCORE_PREFIX:-${PWD}/layout-core_0_1_0}"
@@ -74,7 +75,7 @@ echo "smoke test: PYTHONPATH=${python_dir}"
 
 # 默认把临时目录放在仓库内（out/ 已 gitignore），方便跑完直接看生成的 GDS/OAS
 if [[ -z "${basetemp}" ]]; then
-    basetemp="out/smoke_test"
+    basetemp="out/pytest"
 fi
 
 if [[ "${basetemp}" != /* ]]; then
@@ -100,5 +101,25 @@ mkdir -p "${basetemp}"
 echo "smoke test: basetemp=${basetemp}（每次运行前清空该目录）"
 pytest_args+=("--basetemp=${basetemp}")
 
-exec "${python_bin}" -m pytest -q -p no:cacheprovider smoke_test \
-    ${pytest_args[@]+"${pytest_args[@]}"}
+# 默认测试目录：冒烟用例 + AT 用例（哪个存在跑哪个）。
+# 若用户显式传了路径（目录或 .py 文件），就只跑那些，避免重复收集。
+test_targets=()
+for d in smoke_test at_test; do
+    [[ -d "${d}" ]] && test_targets+=("${d}")
+done
+
+explicit_target=0
+for a in ${pytest_args[@]+"${pytest_args[@]}"}; do
+    if [[ -e "${a}" ]]; then
+        explicit_target=1
+        break
+    fi
+done
+
+if [[ "${explicit_target}" == "1" ]]; then
+    exec "${python_bin}" -m pytest -q -p no:cacheprovider \
+        ${pytest_args[@]+"${pytest_args[@]}"}
+else
+    exec "${python_bin}" -m pytest -q -p no:cacheprovider "${test_targets[@]}" \
+        ${pytest_args[@]+"${pytest_args[@]}"}
+fi

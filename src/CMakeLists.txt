@@ -29,6 +29,7 @@ enable_testing()
 #
 #   <prefix>/include/*.h                        公共头（平铺）
 #   <prefix>/lib/lib{utils,data,db-io,io}.so
+#   <prefix>/bin/ut_{utils,data,geo,io}         单元测试可执行文件
 #   <prefix>/lib/cmake/layout-core/             find_package(layout-core)
 #
 #   find_package(layout-core REQUIRED COMPONENTS utils data db-io io)
@@ -42,6 +43,21 @@ include(CMakePackageConfigHelpers)
 if (NOT LAYOUTCORE_VERSION)
     set(LAYOUTCORE_VERSION "0.1.0")
 endif()
+
+# ---------------------------------------------------------------------------
+# 单元测试可执行文件：除了留在 build/ 里跑 ctest，也安装到 <prefix>/bin
+#
+#   layoutcore_install_test (ut_utils)
+#
+# RPATH 指到 <prefix>/lib（$ORIGIN/../lib），并带上链接路径（工具链/Qt 库目录），
+# 因此装完可以直接从 <prefix>/bin 运行。
+# ---------------------------------------------------------------------------
+function (layoutcore_install_test target)
+    set_target_properties(${target} PROPERTIES
+        INSTALL_RPATH "$ORIGIN/../lib"
+        INSTALL_RPATH_USE_LINK_PATH TRUE)
+    install(TARGETS ${target} RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+endfunction()
 
 add_subdirectory(util)
 add_subdirectory(data)
