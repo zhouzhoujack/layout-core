@@ -19,3 +19,6 @@ target_link_libraries(ut_geo PRIVATE
 target_link_options(ut_geo PRIVATE "-Wl,--no-as-needed")
 
 add_test(NAME ut_geo COMMAND ut_geo)
+
+# 同时安装到 <prefix>/bin
+layoutcore_install_test(ut_geo)

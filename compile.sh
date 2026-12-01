@@ -7,8 +7,9 @@
 #           src/geo/（→ libdb-io.so）、src/geo/test/（ut_geo）、
 #           demo/（独立工程，纯可执行 demo，演示如何用 lib/ 与 include/）
 #           python/（独立工程，pybind11 绑定 layout_core，供 AT 调用）
-#           smoke_test/（pybind11 绑定的冒烟测试，pytest 用例）
-#           run_smoke_test.sh（单独跑冒烟测试）
+#           smoke_test/（pybind11 绑定的冒烟测试，pytest 用例；run_smoke_test.sh 也在这里）
+#           at_test/（需要外部基准库的对比测试，pytest 用例；run_at_test.sh 也在这里）
+#           run_ut.sh（跑安装目录里的 ut_* 单元测试可执行文件）
 #
 # 用法：
 #   ./compile.sh                                    # 默认 Release，产物在 ./layout-core_0_1_0
@@ -39,7 +40,7 @@ usage() {
   --release | --debug    构建类型（默认 Release）
   --test                 构建后运行 ctest
   --demo                 构建并运行 demo/
-  --python               构建并测试 python/ 绑定（pytest smoke_test/）
+  --python               构建并测试 python/ 绑定（pytest smoke_test/ at_test/）
   --ver <x.y.z>          版本号（默认 0.1.0），决定 layout-core_<ver> 目录名
   --path <dir>           精确指定产物目录（优先级最高）
   -h, --help             显示本帮助
@@ -141,6 +142,7 @@ echo "layout-core ${version} installed (${build_type}):"
 echo "  root:    ${stage_root}"
 ls -1 "${stage_root}/lib/"*.so 2>/dev/null | sed 's/^/  /'
 echo "  include: $(ls "${stage_root}/include/"*.h 2>/dev/null | wc -l) headers"
+echo "  bin:     $(ls "${stage_root}/bin/" 2>/dev/null | tr '\n' ' ')"
 echo "  cmake:   ${stage_root}/lib/cmake/layout-core"
 
 if [[ "${run_tests}" == "1" ]]; then
@@ -178,6 +180,6 @@ if [[ "${run_python}" == "1" ]]; then
     cmake --install build-python --prefix "${stage_root}" > /dev/null
     echo
     echo "  python:  ${stage_root}/python/layout_core*.so"
-    # 冒烟测试：统一走 run_smoke_test.sh，prefix 指向本次安装目录
-    LAYOUTCORE_PREFIX="${stage_root}" ./run_smoke_test.sh
+    # 冒烟测试：统一走 smoke_test/run_smoke_test.sh，prefix 指向本次安装目录
+    LAYOUTCORE_PREFIX="${stage_root}" ./smoke_test/run_smoke_test.sh
 fi
