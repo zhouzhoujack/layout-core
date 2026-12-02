@@ -173,3 +173,7 @@ install(FILES
     "${PROJECT_BINARY_DIR}/cmake/layout-core/layout-coreConfigVersion.cmake"
     DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/layout-core")
 
+# 许可证随包安装（GPL-3.0-or-later）
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+
