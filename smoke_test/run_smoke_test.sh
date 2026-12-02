@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # ===========================================================================
-# 运行 layout_core 的 Python 冒烟测试（smoke_test/ 下的 pytest 用例）
+# 运行 layout_core 的 Python 冒烟测试（仅 smoke_test/ 下的 pytest 用例）
 #
+# AT 对比测试在 at_test/，用 ./at_test/run_at_test.sh。
 # 前置：先构建并安装绑定（./compile.sh --python，或手动 cmake --install）
 #
 # 用法（在仓库根目录执行）：
-#   ./smoke_test/run_smoke_test.sh                    # 跑 smoke_test/ 和 at_test/ 全部用例
+#   ./smoke_test/run_smoke_test.sh                    # 跑 smoke_test/ 全部用例
 #   ./smoke_test/run_smoke_test.sh -k layout_info     # 其余参数原样传给 pytest
 #   ./smoke_test/run_smoke_test.sh -v smoke_test/test_demo.py
 #   ./smoke_test/run_smoke_test.sh --basetemp /tmp/t  # 临时目录改到 /tmp/t（默认 out/pytest）
@@ -24,12 +25,13 @@ usage() {
                      每次运行前会先清空该目录
   -h, --help         显示本帮助
 
-默认跑 smoke_test/ 与 at_test/；其余参数（-k / -v / 测试文件路径 ...）原样传给 pytest。
+默认跑 smoke_test/ 下的用例；也可显式传测试路径（文件或目录）。
+其余参数（-k / -v / ...）原样传给 pytest。
 环境变量: LAYOUTCORE_PREFIX=<安装目录>  PYTHON=<解释器>
 EOF
 }
 
-# 脚本在 smoke_test/ 下，切到仓库根再解析 smoke_test / at_test 及 out/
+# 脚本在 smoke_test/ 下，切到仓库根再解析 smoke_test 及 out/
 cd "$(dirname "$0")/.."
 
 python_bin="${PYTHON:-python3}"
@@ -71,7 +73,7 @@ if [[ ! -d "${python_dir}" ]]; then
 fi
 
 export PYTHONPATH="${python_dir}${PYTHONPATH:+:${PYTHONPATH}}"
-echo "smoke test: PYTHONPATH=${python_dir}"
+echo "pytest: PYTHONPATH=${python_dir}"
 
 # 默认把临时目录放在仓库内（out/ 已 gitignore），方便跑完直接看生成的 GDS/OAS
 if [[ -z "${basetemp}" ]]; then
@@ -98,15 +100,12 @@ if [[ -d "${basetemp}" ]]; then
     rm -rf "${basetemp}"
 fi
 mkdir -p "${basetemp}"
-echo "smoke test: basetemp=${basetemp}（每次运行前清空该目录）"
+echo "pytest: basetemp=${basetemp}（每次运行前清空该目录）"
 pytest_args+=("--basetemp=${basetemp}")
 
-# 默认测试目录：冒烟用例 + AT 用例（哪个存在跑哪个）。
-# 若用户显式传了路径（目录或 .py 文件），就只跑那些，避免重复收集。
+# 默认只跑冒烟用例；若用户显式传了路径（目录或 .py 文件），就只跑那些。
 test_targets=()
-for d in smoke_test at_test; do
-    [[ -d "${d}" ]] && test_targets+=("${d}")
-done
+[[ -d "smoke_test" ]] && test_targets+=("smoke_test")
 
 explicit_target=0
 for a in ${pytest_args[@]+"${pytest_args[@]}"}; do

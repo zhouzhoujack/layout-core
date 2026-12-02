@@ -9,13 +9,14 @@
 ```bash
 ./compile.sh --python        # 构建 + 安装到 layout-core_0_1_0/{lib,include,python}，然后跑测试
 
-./smoke_test/run_smoke_test.sh          # 跑 smoke_test/ 和 at_test/（前提：已经 ./compile.sh --python）
+./smoke_test/run_smoke_test.sh          # 只跑 smoke_test/（前提：已经 ./compile.sh --python）
 ./smoke_test/run_smoke_test.sh -k info -v          # 其余参数原样传给 pytest
 ./smoke_test/run_smoke_test.sh --basetemp /tmp/t   # 临时目录改到 /tmp/t（默认 out/pytest）
 LAYOUTCORE_PREFIX=/path/to/prefix ./smoke_test/run_smoke_test.sh   # 指定别的安装目录
 ```
 
-`run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test at_test`；
+`run_smoke_test.sh` 会设置 `PYTHONPATH=<prefix>/python` 并执行 `pytest -q -p no:cacheprovider smoke_test`（只跑本目录）；
+AT 对比测试用 `./at_test/run_at_test.sh`。
 没设 `PYTHONPATH` 时，本目录的 `conftest.py` 也会退回默认安装目录 `layout-core_0_1_0/python`。
 
 临时目录默认在仓库内 `out/pytest/`（已 gitignore），跑完可以直接看每个用例生成的 GDS/OAS；

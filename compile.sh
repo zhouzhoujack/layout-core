@@ -203,8 +203,9 @@ if [[ "${run_python}" == "1" ]]; then
     cmake --install build-python --prefix "${stage_root}" > /dev/null
     echo
     echo "  python:  ${stage_root}/python/layout_core*.so"
-    # 冒烟测试：统一走 smoke_test/run_smoke_test.sh，prefix 指向本次安装目录
+    # 测试：冒烟（smoke_test/）+ AT 对比（at_test/），prefix 指向本次安装目录
     LAYOUTCORE_PREFIX="${stage_root}" ./smoke_test/run_smoke_test.sh
+    LAYOUTCORE_PREFIX="${stage_root}" ./at_test/run_at_test.sh
 fi
 
 # 打包：把安装目录整体压成 tar.gz（顶层目录名 = 安装目录名）。
