@@ -61,47 +61,6 @@ namespace geo
 {
 
 // --------------------------------------------------------------------
-//  Helper for converting int128 from and to string
-
-#if defined(HAVE_64BIT_COORD)
-
-template <>
-TL_PUBLIC bool test_extractor_impl (geo::Extractor &ex, __int128 &v)
-{
-  __int128 x = 0;
-  bool neg = ex.test("-");
-  while (*ex <= '9' && *ex >= '0') {
-    x = x * 10 + __int128 (*ex - '0');
-    ++ex;
-  }
-  v = neg ? -x : x;
-  return true;
-}
-
-template <>
-TL_PUBLIC void extractor_impl (geo::Extractor &ex, __int128 &v)
-{
-  if (! test_extractor_impl (ex, v)) {
-    ex.error (geo::to_string (QObject::tr ("Expected a value specification")));
-  }
-}
-
-TL_PUBLIC std::string to_string (__int128 v)
-{
-  if (v < 0) {
-    return std::string ("-") + to_string (-v);
-  }
- 
-  std::string res;
-  do {
-    res += '0' + char (v % __int128 (10));
-    v /= __int128 (10);
-  } while (v > 0);
-  std::reverse (res.begin (), res.end ());
-  return res;
-}
-
-#endif
 
 // --------------------------------------------------------------------
 //  Implementation of geo::VariantUserClassBase
@@ -504,13 +463,6 @@ Variant::Variant (unsigned long long l)
   m_var.m_ulonglong = l;
 }
 
-#if defined(HAVE_64BIT_COORD)
-Variant::Variant (__int128 l)
-  : m_type (t_int128), m_string (0)
-{
-  m_var.m_int128 = l;
-}
-#endif
 
 Variant::Variant (long l)
   : m_type (t_long), m_string (0)
@@ -770,16 +722,6 @@ Variant::operator= (long long l)
   return *this;
 }
 
-#if defined(HAVE_64BIT_COORD)
-Variant &
-Variant::operator= (__int128 l)
-{
-  reset ();
-  m_type = t_int128;
-  m_var.m_int128 = l;
-  return *this;
-}
-#endif
 
 Variant &
 Variant::operator= (const Variant &v)
@@ -821,10 +763,6 @@ Variant::operator= (const Variant &v)
       m_var.m_longlong = v.m_var.m_longlong;
     } else if (m_type == t_ulonglong) {
       m_var.m_ulonglong = v.m_var.m_ulonglong;
-#if defined(HAVE_64BIT_COORD)
-    } else if (m_type == t_int128) {
-      m_var.m_int128 = v.m_var.m_int128;
-#endif
     } else if (m_type == t_id) {
       m_var.m_id = v.m_var.m_id;
     } else if (m_type == t_bytearray) {
@@ -880,9 +818,6 @@ is_integer_type (Variant::type type)
   case Variant::t_ulong:
   case Variant::t_longlong:
   case Variant::t_ulonglong:
-#if defined(HAVE_64BIT_COORD)
-  case Variant::t_int128:
-#endif
     return true;
   default:
     return false;
@@ -915,9 +850,6 @@ normalized_type (Variant::type type)
   case Variant::t_bytearray:
     return Variant::t_bytearray;
   default:
-#if defined(HAVE_64BIT_COORD)
-  case Variant::t_int128:
-#endif
   case Variant::t_bool:
   case Variant::t_nil:
   case Variant::t_qstring:
@@ -969,10 +901,6 @@ Variant::operator== (const geo::Variant &d) const
     return to_ulonglong () == d.to_ulonglong ();
   } else if (t == t_longlong) {
     return to_longlong () == d.to_longlong ();
-#if defined(HAVE_64BIT_COORD)
-  } else if (t == t_int128) {
-    return to_int128 () == d.to_int128 ();
-#endif
   } else if (t == t_id) {
     return m_var.m_id == d.m_var.m_id;
   } else if (t == t_double) {
@@ -1023,10 +951,6 @@ Variant::operator< (const geo::Variant &d) const
     return to_ulonglong () < d.to_ulonglong ();
   } else if (t == t_longlong) {
     return to_longlong () < d.to_longlong ();
-#if defined(HAVE_64BIT_COORD)
-  } else if (t == t_int128) {
-    return to_int128 () < d.to_int128 ();
-#endif
   } else if (t == t_id) {
     return m_var.m_id < d.m_var.m_id;
   } else if (t == t_double) {
@@ -1079,9 +1003,6 @@ Variant::can_convert_to_float () const
   case t_ulong:
   case t_longlong:
   case t_ulonglong:
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-#endif
   case t_bool:
   case t_nil:
     return true;
@@ -1119,9 +1040,6 @@ Variant::can_convert_to_double () const
   case t_ulong:
   case t_longlong:
   case t_ulonglong:
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-#endif
   case t_bool:
   case t_nil:
     return true;
@@ -1140,41 +1058,6 @@ Variant::can_convert_to_double () const
   }
 }
 
-#if defined(HAVE_64BIT_COORD)
-bool 
-Variant::can_convert_to_int128 () const
-{
-  switch (m_type) {
-  case t_double:
-    return m_var.m_double <= std::numeric_limits<__int128>::max () && m_var.m_double >= std::numeric_limits<__int128>::min ();
-  case t_float:
-    return m_var.m_float <= float (std::numeric_limits<__int128>::max ()) && m_var.m_float >= float (std::numeric_limits<__int128>::min ());
-  case t_longlong:
-  case t_long:
-  case t_int128:
-  case t_char:
-  case t_schar:
-  case t_short:
-  case t_int:
-  case t_bool:
-  case t_uchar:
-  case t_ushort:
-  case t_uint:
-  case t_nil:
-    return true;
-  case t_string:
-  case t_qstring:
-  case t_qbytearray:
-  case t_bytearray:
-  case t_stdstring:
-    //  TODO: there is no range checking currently
-    return true;
-  default:
-    return false;
-  }
-}
-#endif
-
 bool 
 Variant::can_convert_to_ulonglong () const
 {
@@ -1185,10 +1068,6 @@ Variant::can_convert_to_ulonglong () const
     return m_var.m_float <= float (std::numeric_limits<unsigned long long>::max ()) && m_var.m_float >= float (std::numeric_limits<unsigned long long>::min ());
   case t_longlong:
     return m_var.m_longlong >= 0;
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<unsigned long long>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<unsigned long long>::min ());
-#endif
   case t_ulonglong:
   case t_ulong:
   case t_bool:
@@ -1234,10 +1113,6 @@ Variant::can_convert_to_longlong () const
     return m_var.m_double <= double (std::numeric_limits<long long>::max ()) && m_var.m_double >= double (std::numeric_limits<long long>::min ());
   case t_float:
     return m_var.m_float <= float (std::numeric_limits<long long>::max ()) && m_var.m_float >= float (std::numeric_limits<long long>::min ());
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<long long>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<long long>::min ());
-#endif
   case t_ulonglong:
     return m_var.m_ulonglong <= (unsigned long long) std::numeric_limits<long long>::max ();
   case t_longlong:
@@ -1280,10 +1155,6 @@ Variant::can_convert_to_ulong () const
     return m_var.m_double <= double (std::numeric_limits<unsigned long>::max ()) && m_var.m_double >= double (std::numeric_limits<unsigned long>::min ());
   case t_float:
     return m_var.m_float <= float (std::numeric_limits<unsigned long>::max ()) && m_var.m_float >= float (std::numeric_limits<unsigned long>::min ());
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<unsigned long long>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<unsigned long long>::min ());
-#endif
   case t_longlong:
     return m_var.m_longlong >= 0 && (unsigned long long) m_var.m_longlong <= (unsigned long long) std::numeric_limits<unsigned long>::max ();
   case t_ulonglong:
@@ -1332,10 +1203,6 @@ Variant::can_convert_to_long () const
     return m_var.m_double <= double (std::numeric_limits<long>::max ()) && m_var.m_double >= double (std::numeric_limits<long>::min ());
   case t_float:
     return m_var.m_float <= float (std::numeric_limits<long>::max ()) && m_var.m_float >= float (std::numeric_limits<long>::min ());
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<long>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<long>::min ());
-#endif
   case t_ulonglong:
     return m_var.m_ulonglong <= (unsigned long long) std::numeric_limits<long>::max ();
   case t_longlong:
@@ -1380,10 +1247,6 @@ Variant::can_convert_to_int () const
     return m_var.m_double <= double (std::numeric_limits<int>::max ()) && m_var.m_double >= double (std::numeric_limits<int>::min ());
   case t_float:
     return m_var.m_float <= float (std::numeric_limits<int>::max ()) && m_var.m_float >= float (std::numeric_limits<int>::min ());
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<int>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<int>::min ());
-#endif
   case t_ulonglong:
     return m_var.m_ulonglong <= (unsigned long long) std::numeric_limits<int>::max ();
   case t_longlong:
@@ -1430,10 +1293,6 @@ Variant::can_convert_to_uint () const
     return m_var.m_double <= double (std::numeric_limits<unsigned int>::max ()) && m_var.m_double >= double (std::numeric_limits<unsigned int>::min ());
   case t_float:
     return m_var.m_float <= float (std::numeric_limits<unsigned int>::max ()) && m_var.m_float >= float (std::numeric_limits<unsigned int>::min ());
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return m_var.m_int128 <= __int128 (std::numeric_limits<unsigned int>::max ()) && m_var.m_int128 >= __int128 (std::numeric_limits<unsigned int>::min ());
-#endif
   case t_ulonglong:
     return m_var.m_ulonglong <= (unsigned long long) std::numeric_limits<unsigned int>::max ();
   case t_longlong:
@@ -1636,10 +1495,6 @@ Variant::to_string () const
       r = geo::to_string (m_var.m_longlong);
     } else if (m_type == t_ulonglong) {
       r = geo::to_string (m_var.m_ulonglong);
-#if defined(HAVE_64BIT_COORD)
-    } else if (m_type == t_int128) {
-      r = geo::to_string (m_var.m_int128);
-#endif
     } else if (m_type == t_bool) {
       r = geo::to_string (m_var.m_bool);
     } else if (m_type == t_qstring) {
@@ -1690,70 +1545,6 @@ Variant::to_bool () const
   }
 }
 
-#if defined(HAVE_64BIT_COORD)
-__int128
-Variant::to_int128 () const
-{
-  if (m_type == t_nil) {
-    return 0;
-  } else if (m_type == t_int128) {
-    return m_var.m_int128;
-  } else if (m_type == t_double) {
-    return (__int128) (m_var.m_double);
-  } else if (m_type == t_float) {
-    return (__int128) (m_var.m_float);
-  } else if (m_type == t_uchar) {
-    return m_var.m_uchar;
-  } else if (m_type == t_schar) {
-    return m_var.m_schar;
-  } else if (m_type == t_char) {
-    return m_var.m_char;
-  } else if (m_type == t_ushort) {
-    return m_var.m_ushort;
-  } else if (m_type == t_short) {
-    return m_var.m_short;
-  } else if (m_type == t_uint) {
-    return m_var.m_uint;
-  } else if (m_type == t_int) {
-    return m_var.m_int;
-  } else if (m_type == t_ulong) {
-    return m_var.m_ulong;
-  } else if (m_type == t_long) {
-    return m_var.m_long;
-  } else if (m_type == t_ulonglong) {
-    return m_var.m_ulonglong;
-  } else if (m_type == t_longlong) {
-    return m_var.m_longlong;
-  } else if (m_type == t_bool) {
-    return m_var.m_bool;
-  } else if (m_type == t_qbytearray || m_type == t_bytearray) {
-    geo::Extractor ex (to_string ());
-    __int128 l = 0;
-    ex.read (l);
-    return l;
-  } else if (m_type == t_qstring) {
-    std::string s (to_string ());
-    geo::Extractor ex (s.c_str ());
-    __int128 l = 0;
-    ex.read (l);
-    return l;
-  } else if (m_type == t_stdstring) {
-    geo::Extractor ex (m_var.m_stdstring->c_str ());
-    __int128 l = 0;
-    ex.read (l);
-    return l;
-  } else if (m_type == t_string) {
-    std::string s (to_string ());
-    geo::Extractor ex (s.c_str ());
-    __int128 l = 0;
-    ex.read (l);
-    return l;
-  } else {
-    return 0;
-  }
-}
-#endif
-
 unsigned long long
 Variant::to_ulonglong () const
 {
@@ -1781,10 +1572,6 @@ Variant::to_ulonglong () const
     return m_var.m_ulong;
   } else if (m_type == t_long) {
     return m_var.m_long;
-#if defined(HAVE_64BIT_COORD)
-  } else if (m_type == t_int128) {
-    return (unsigned long long) m_var.m_int128;
-#endif
   } else if (m_type == t_ulonglong) {
     return m_var.m_ulonglong;
   } else if (m_type == t_longlong) {
@@ -1835,10 +1622,6 @@ Variant::to_longlong () const
     return m_var.m_ulonglong;
   } else if (m_type == t_longlong) {
     return m_var.m_longlong;
-#if defined(HAVE_64BIT_COORD)
-  } else if (m_type == t_int128) {
-    return (long long) m_var.m_int128;
-#endif
   } else if (m_type == t_bool) {
     return m_var.m_bool;
   } else if (m_type == t_stdstring) {
@@ -1885,10 +1668,6 @@ Variant::to_ulong () const
     return (unsigned long) (m_var.m_ulonglong);
   } else if (m_type == t_longlong) {
     return (unsigned long) (m_var.m_longlong);
-#if defined(HAVE_64BIT_COORD)
-  } else if (m_type == t_int128) {
-    return (unsigned long) (m_var.m_int128);
-#endif
   } else if (m_type == t_bool) {
     return m_var.m_bool;
   } else if (m_type == t_stdstring) {
@@ -1935,10 +1714,6 @@ Variant::to_long () const
     return long (m_var.m_ulonglong);
   } else if (m_type == t_longlong) {
     return long (m_var.m_longlong);
-#if defined(HAVE_64BIT_COORD)
-  } else if (m_type == t_int128) {
-    return long (m_var.m_int128);
-#endif
   } else if (m_type == t_bool) {
     return m_var.m_bool;
   } else if (m_type == t_stdstring) {
@@ -2037,10 +1812,6 @@ Variant::to_double () const
     return m_var.m_ulonglong;
   } else if (m_type == t_longlong) {
     return m_var.m_longlong;
-#if defined(HAVE_64BIT_COORD)
-  } else if (m_type == t_int128) {
-    return m_var.m_int128;
-#endif
   } else if (m_type == t_bool) {
     return m_var.m_bool;
   } else if (m_type == t_stdstring) {
@@ -2078,10 +1849,6 @@ Variant::native_ptr () const
     return &m_var.m_ulonglong;
   case t_longlong:
     return &m_var.m_longlong;
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    return &m_var.m_int128;
-#endif
   case t_ulong:
     return &m_var.m_ulong;
   case t_long:
@@ -2175,10 +1942,6 @@ Variant::to_parsable_string () const
 {
   if (is_long ()) {
     return "#" + geo::to_string (to_long ());
-#if defined(HAVE_64BIT_COORD)
-  } else if (is_int128 ()) {
-    return "#ll" + geo::to_string (to_int128 ());
-#endif
   } else if (is_longlong ()) {
     return "#l" + geo::to_string (to_longlong ());
   } else if (is_ulong ()) {
@@ -2288,11 +2051,6 @@ QVariant Variant::to_qvariant () const
     return QVariant (m_var.m_longlong);
   case t_ulonglong:
     return QVariant (m_var.m_ulonglong);
-#if defined(HAVE_64BIT_COORD)
-  case t_int128:
-    //  TODO: support for int128 in QVariant?
-    return QVariant ((double) m_var.m_int128);
-#endif
   case t_bool:
     return QVariant (m_var.m_bool);
   case t_stdstring:
@@ -2491,16 +2249,6 @@ TL_PUBLIC bool test_extractor_impl (geo::Extractor &ex, geo::Variant &v)
     ex.read (x);
     v = x;
     return true;
-
-#if defined(HAVE_64BIT_COORD)
-  } else if (ex.test ("#ll")) {
-
-    __int128 x = 0;
-    ex.read (x);
-    v = x;
-    return true;
-
-#endif
 
   } else if (ex.test ("#lu")) {
 

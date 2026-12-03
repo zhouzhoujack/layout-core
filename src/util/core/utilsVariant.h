@@ -167,9 +167,6 @@ public:
     t_ulong, 
     t_longlong, 
     t_ulonglong, 
-#if defined(HAVE_64BIT_COORD)
-    t_int128, 
-#endif
     t_id, 
     t_float, 
     t_double, 
@@ -301,13 +298,6 @@ public:
    *  @brief Initialize the Variant with "unsigned long long"
    */
   Variant (unsigned long long l);
- 
-#if defined(HAVE_64BIT_COORD)
-  /**
-   *  @brief Initialize the Variant with "__int128"
-   */
-  Variant (__int128 l);
-#endif
 
   /**
    *  @brief Initialize the Variant with an "id" 
@@ -531,13 +521,6 @@ public:
    */
   Variant &operator= (unsigned long long l);
 
-#if defined(HAVE_64BIT_COORD)
-  /**
-   *  @brief Assignment of a int128
-   */
-  Variant &operator= (__int128 l);
-#endif
-
   /**
    *  @brief Reset to nil
    */
@@ -668,13 +651,6 @@ public:
    *  No conversion is provided to user types currently.
    */
   long long to_longlong () const;
-
-#if defined(HAVE_64BIT_COORD)
-  /**
-   *  @brief Conversion to an int128
-   */
-  __int128 to_int128 () const;
-#endif
 
   /**
    *  @brief Conversion to a unsigned int
@@ -1257,13 +1233,6 @@ public:
    */
   bool can_convert_to_ulonglong () const;
 
-#if defined(HAVE_64BIT_COORD)
-  /**
-   *  @brief Test, if it can convert to an int128
-   */
-  bool can_convert_to_int128 () const;
-#endif
-
   /**
    *  @brief Returns true if the conversion to the given type is possible
    *
@@ -1324,16 +1293,6 @@ public:
   {
     return m_type == t_ulonglong;
   }
-
-#if defined(HAVE_64BIT_COORD)
-  /**
-   *  @brief Test, if it is an int128
-   */
-  bool is_int128 () const
-  {
-    return m_type == t_int128;
-  }
-#endif
 
   /**
    *  @brief Test, if it is a bool
@@ -1542,9 +1501,6 @@ private:
     unsigned long m_ulong;
     long long m_longlong;
     unsigned long long m_ulonglong;
-#if defined(HAVE_64BIT_COORD)
-    __int128 m_int128;
-#endif
     bool m_bool;
     size_t m_id;
     struct {
@@ -1581,9 +1537,6 @@ template<> inline long Variant::to<long> () const                               
 template<> inline unsigned long Variant::to<unsigned long> () const               { return to_ulong (); }
 template<> inline long long Variant::to<long long> () const                       { return to_longlong (); }
 template<> inline unsigned long long Variant::to<unsigned long long> () const     { return to_ulonglong (); }
-#if defined(HAVE_64BIT_COORD)
-template<> inline __int128 Variant::to<__int128> () const                         { return to_int128 (); }
-#endif
 template<> inline double Variant::to<double> () const                             { return to_double (); }
 template<> inline float Variant::to<float> () const                               { return to_float (); }
 template<> inline std::string Variant::to<std::string> () const                   { return to_stdstring (); }
@@ -1605,9 +1558,6 @@ template<> inline bool Variant::is<long> () const                 { return m_typ
 template<> inline bool Variant::is<unsigned long> () const        { return m_type == t_ulong; }
 template<> inline bool Variant::is<long long> () const            { return m_type == t_longlong; }
 template<> inline bool Variant::is<unsigned long long> () const   { return m_type == t_ulonglong; }
-#if defined(HAVE_64BIT_COORD)
-template<> inline bool Variant::is<__int128> () const             { return m_type == t_int128; }
-#endif
 template<> inline bool Variant::is<double> () const               { return m_type == t_double; }
 template<> inline bool Variant::is<float> () const                { return m_type == t_float; }
 template<> inline bool Variant::is<std::string> () const          { return m_type == t_stdstring; }
@@ -1629,9 +1579,6 @@ template<> inline bool Variant::can_convert_to<long> () const                 { 
 template<> inline bool Variant::can_convert_to<unsigned long> () const        { return can_convert_to_ulong (); }
 template<> inline bool Variant::can_convert_to<long long> () const            { return can_convert_to_longlong (); }
 template<> inline bool Variant::can_convert_to<unsigned long long> () const   { return can_convert_to_ulonglong (); }
-#if defined(HAVE_64BIT_COORD)
-template<> inline bool Variant::can_convert_to<__int128> () const             { return can_convert_to_int128 (); }
-#endif
 template<> inline bool Variant::can_convert_to<double> () const               { return can_convert_to_double (); }
 template<> inline bool Variant::can_convert_to<float> () const                { return can_convert_to_float (); }
 template<> inline bool Variant::can_convert_to<std::string> () const          { return true; }

@@ -1,7 +1,6 @@
 #ifndef HDR_geoClip
 #define HDR_geoClip
 
-
 #include "geoTypes.h"
 #include "geoBox.h"
 #include "geoPolygon.h"
