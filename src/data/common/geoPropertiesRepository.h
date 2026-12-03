@@ -2,8 +2,8 @@
 #define HDR_geoPropertiesRepository
 
 #include "geoTypes.h"
-#include "utilsMemStatistics.h"
 
+#include "utilsMemStatistics.h"
 #include "utilsVariant.h"
 
 #include <vector>
