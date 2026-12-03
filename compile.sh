@@ -20,6 +20,7 @@
 #   ./compile.sh --python                           # 构建并测试 python/ 绑定（需已安装 pybind11）
 #   ./compile.sh --tar                              # 构建并打包成 ./layout-core_<ver>.tar.gz
 #   ./compile.sh --tar-out /tmp/lc.tar.gz           # 打包到指定路径
+#   ./compile.sh --jobs 6                           # 并行编译度（默认 4）
 #
 # 产物目录（<dir>/lib/*.so + <dir>/include/*.h + <dir>/lib/cmake/layout-core）：
 #   ./compile.sh --path /tmp/out                    # 精确输出到 /tmp/out
@@ -47,6 +48,7 @@ usage() {
   --tar-out <file>       打包输出路径（隐含 --tar）
   --ver <x.y.z>          版本号（默认 0.1.0），决定 layout-core_<ver> 目录名
   --path <dir>           精确指定产物目录（优先级最高）
+  --jobs <n> | -j <n>    并行编译度（默认 4，也可用 LAYOUTCORE_JOBS 指定）
   -h, --help             显示本帮助
 
 产物目录（lib/ 与 include/ 直接放在其下）：
@@ -69,6 +71,8 @@ version="0.1.0"
 out_path=""
 third_party_dir=""
 build_args=()
+# 并行度：命令行 --jobs > 环境变量 LAYOUTCORE_JOBS > 默认 4
+jobs="${LAYOUTCORE_JOBS:-}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -99,6 +103,13 @@ while [[ $# -gt 0 ]]; do
             fi
             out_path="$2"; shift 2 ;;
         --path=*)  out_path="${1#--path=}"; shift ;;
+        --jobs|-j)
+            if [[ $# -lt 2 ]]; then
+                echo "compile.sh: --jobs 需要一个数字，如 --jobs 6" >&2
+                exit 1
+            fi
+            jobs="$2"; shift 2 ;;
+        --jobs=*)  jobs="${1#--jobs=}"; shift ;;
         -h|--help) usage; exit 0 ;;
         --) shift; build_args+=("$@"); break ;;
         -*)
@@ -115,6 +126,14 @@ done
 
 if [[ -z "${version}" ]]; then
     echo "compile.sh: --ver 不能为空" >&2
+    exit 1
+fi
+
+if [[ -z "${jobs}" ]]; then
+    jobs=4
+fi
+if ! [[ "${jobs}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "compile.sh: --jobs 需要正整数，收到 '${jobs}'" >&2
     exit 1
 fi
 
@@ -143,9 +162,9 @@ cmake -S src -B build -DCMAKE_BUILD_TYPE="${build_type}" \
     -DLAYOUTCORE_VERSION="${version}" ${CMAKE_ARGS:-}
 
 if [[ ${#build_args[@]} -gt 0 ]]; then
-    cmake --build build -j3 "${build_args[@]}"
+    cmake --build build -j "${jobs}" "${build_args[@]}"
 else
-    cmake --build build -j3
+    cmake --build build -j "${jobs}"
 fi
 
 # 安装前清掉上一次的产物子目录（只删 lib/include/bin/python，避开用户其它内容），
@@ -161,7 +180,7 @@ fi
 cmake --install build --prefix "${stage_root}" > /dev/null
 
 echo
-echo "layout-core ${version} installed (${build_type}):"
+echo "layout-core ${version} installed (${build_type}, -j${jobs}):"
 echo "  root:    ${stage_root}"
 ls -1 "${stage_root}/lib/"*.so 2>/dev/null | sed 's/^/  /'
 echo "  include: $(ls "${stage_root}/include/"*.h 2>/dev/null | wc -l) headers"
@@ -183,7 +202,7 @@ if [[ "${run_demo}" == "1" ]]; then
     cmake -S demo -B build-demo \
         -DCMAKE_PREFIX_PATH="${stage_root}" \
         -Dlayout-core_DIR="${stage_root}/lib/cmake/layout-core" > /dev/null
-    cmake --build build-demo -j3
+    cmake --build build-demo -j "${jobs}"
     echo
     ./build-demo/layout-core-demo
 fi
@@ -199,7 +218,7 @@ if [[ "${run_python}" == "1" ]]; then
         -DCMAKE_PREFIX_PATH="${stage_root}" \
         -Dlayout-core_DIR="${stage_root}/lib/cmake/layout-core" \
         -Dpybind11_DIR="${pybind11_dir}" > /dev/null
-    cmake --build build-python -j3
+    cmake --build build-python -j "${jobs}"
     cmake --install build-python --prefix "${stage_root}" > /dev/null
     echo
     echo "  python:  ${stage_root}/python/layout_core*.so"
