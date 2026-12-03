@@ -1,14 +1,14 @@
 #ifndef HDR_geoInstances
 #define HDR_geoInstances
 
-
+#include "geoCellInst.h"
 #include "geoManager.h"
+
 #include "geoStatic.h"
 #include "geoBoxTree.h"
 #include "geoBoxConvert.h"
 #include "geoArray.h"
 #include "geoPropertiesRepository.h"
-#include "geoCellInst.h"
 
 #include "utilsVector.h"
 #include "utilsTypeTraits.h"

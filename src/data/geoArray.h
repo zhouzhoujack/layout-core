@@ -6,9 +6,9 @@
 #include "geoTypes.h"
 #include "geoPoint.h"
 #include "geoBox.h"
-#include "geoBoxTree.h"
 #include "geoTrans.h"
 #include "geoShapeRepository.h"
+#include "geoBoxTree.h"
 
 #include "utilsMemStatistics.h"
 #include "utilsException.h"
