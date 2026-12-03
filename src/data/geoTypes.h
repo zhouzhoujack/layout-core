@@ -2,26 +2,13 @@
 #define HDR_geoTypes
 
 #include <stdint.h>
-#define _USE_MATH_DEFINES // for MSVC
 #include <math.h>
-#include <stdio.h>
 #include <algorithm>
+
+#include "geoTypeDef.h"
 
 namespace geo {
 
-/**
- *  @brief The standard integer coordinate type
- */
-#if defined(HAVE_64BIT_COORD)
-typedef int64_t Coord;
-#else
-typedef int32_t Coord;
-#endif
-
-/** 
- *  @brief The standard floating-point coordinate type
- */
-typedef double DCoord;
 
 /**
  *  @brief Coordinate types traits (for integer types)
@@ -344,17 +331,6 @@ struct coord_traits<int16_t>
   : public generic_coord_traits<int16_t, int32_t/*area*/, uint32_t/*dist*/, uint32_t/*perimeter*/, int16_t/*short*/>
 {
 };
-
-#if defined(HAVE_64BIT_COORD)
-/** 
- *  @brief Coord_traits specialization for 64 bit coordinates 
- */
-template <>
-struct coord_traits<int64_t>
-  : public generic_coord_traits<int64_t, __int128/*area*/, uint64_t/*dist*/, uint64_t/*perimeter*/, int32_t/*short*/>
-{
-};
-#endif
 
 /** 
  *  @brief Coord_traits specialization for double coordinates 

@@ -1,21 +1,16 @@
 #ifndef HDR_geoWriter
 #define HDR_geoWriter
 
-
 #include "utilsException.h"
 #include "geoSaveLayoutOptions.h"
 
 #include <string>
 
-namespace geo 
-{
-  class OutputStream;
-  class OutputStreamBase;
-}
-
 namespace geo
 {
-
+  
+class OutputStream;
+class OutputStreamBase;
 class Layout;
 
 /**
