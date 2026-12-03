@@ -1,7 +1,6 @@
 #ifndef HDR_geoEdgePair
 #define HDR_geoEdgePair
 
-
 #include "geoTypes.h"
 #include "geoPoint.h"
 #include "geoVector.h"

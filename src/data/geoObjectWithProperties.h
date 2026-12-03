@@ -1,7 +1,6 @@
 #ifndef HDR_geoObjectWithProperties
 #define HDR_geoObjectWithProperties
 
-#include "utilsException.h"
 #include "geoTypes.h"
 #include "geoPolygon.h"
 #include "geoPath.h"
@@ -12,6 +11,8 @@
 #include "geoArray.h"
 #include "geoCellInst.h"
 #include "geoPropertiesRepository.h"
+
+#include "utilsException.h"
 
 namespace geo
 {

@@ -4,12 +4,13 @@
 #include "geoText.h"
 #include "geoPolygon.h"
 #include "geoEdge.h"
-#include "geoEdgePair.h"
 #include "geoUserObject.h"
 #include "geoBox.h"
 #include "geoPath.h"
 #include "geoArray.h"
 #include "geoObjectWithProperties.h"
+
+#include "geoEdgePair.h"
 
 namespace geo
 {

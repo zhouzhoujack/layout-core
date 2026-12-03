@@ -1,8 +1,8 @@
 #ifndef HDR_geoBoxScanner
 #define HDR_geoBoxScanner
 
-
 #include "geoBoxConvert.h"
+
 #include "utilsProgress.h"
 
 #include <list>
