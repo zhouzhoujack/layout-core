@@ -1,7 +1,6 @@
 #ifndef HDR_geoPath
 #define HDR_geoPath
 
-
 #include "geoTypes.h"
 #include "geoPoint.h"
 #include "geoTrans.h"
