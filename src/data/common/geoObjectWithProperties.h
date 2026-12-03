@@ -10,9 +10,6 @@
 #include "geoBox.h"
 #include "geoArray.h"
 #include "geoCellInst.h"
-#include "geoPropertiesRepository.h"
-
-#include "utilsException.h"
 
 namespace geo
 {

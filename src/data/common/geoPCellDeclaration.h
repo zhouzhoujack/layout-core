@@ -1,8 +1,8 @@
 #ifndef HDR_geoPCellDeclaration
 #define HDR_geoPCellDeclaration
 
-
 #include "geoLayout.h"
+
 #include "utilsVariant.h"
 #include "utilsObject.h"
 

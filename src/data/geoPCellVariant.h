@@ -1,10 +1,10 @@
 #ifndef HDR_geoPCellVariant
 #define HDR_geoPCellVariant
 
-
 #include "geoLayout.h"
-#include "utilsVariant.h"
 #include "geoPCellHeader.h"
+
+#include "utilsVariant.h"
 
 #include <map>
 #include <vector>

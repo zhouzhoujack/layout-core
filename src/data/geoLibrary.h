@@ -2,6 +2,7 @@
 #define HDR_geoLibraryDescriptor
 
 #include "geoLayout.h"
+
 #include "utilsTypeTraits.h"
 #include "utilsObject.h"
 
