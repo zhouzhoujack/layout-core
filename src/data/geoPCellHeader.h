@@ -1,12 +1,11 @@
 #ifndef HDR_geoPCellHeader
 #define HDR_geoPCellHeader
 
-
 #include "geoLayout.h"
 #include "geoPCellDeclaration.h"
+
 #include "utilsVariant.h"
 
-#include <string.h>
 
 namespace geo
 {

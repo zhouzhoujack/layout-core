@@ -1,5 +1,6 @@
-#include "geoLayout.h"
 #include "geoLayerMapping.h"
+
+#include "geoLayout.h"
 
 namespace geo
 {

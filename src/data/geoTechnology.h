@@ -1,6 +1,9 @@
 #ifndef HDR_geoTechnology
 #define HDR_geoTechnology
 
+#include "geoStreamLayers.h"
+#include "geoLoadLayoutOptions.h"
+#include "geoSaveLayoutOptions.h"
 
 #include "utilsStableVector.h"
 #include "utilsString.h"
@@ -8,9 +11,6 @@
 #include "utilsXMLParser.h"
 #include "utilsTypeTraits.h"
 #include "utilsClassRegistry.h"
-#include "geoStreamLayers.h"
-#include "geoLoadLayoutOptions.h"
-#include "geoSaveLayoutOptions.h"
 
 namespace geo
 {

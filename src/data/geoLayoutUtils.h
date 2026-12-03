@@ -1,7 +1,6 @@
 #ifndef HDR_geoLayoutUtils
 #define HDR_geoLayoutUtils
 
-
 #include "geoLayout.h"
 
 #include <map>

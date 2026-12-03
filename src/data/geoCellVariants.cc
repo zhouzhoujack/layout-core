@@ -1,5 +1,7 @@
 #include "geoCellVariants.h"
+
 #include "geoRegionUtils.h"
+
 #include "utilsUtils.h"
 
 namespace geo

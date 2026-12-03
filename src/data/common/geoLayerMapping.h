@@ -1,7 +1,6 @@
 #ifndef HDR_geoLayerMapping
 #define HDR_geoLayerMapping
 
-
 #include <map>
 
 namespace geo
