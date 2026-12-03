@@ -1,7 +1,6 @@
 #ifndef HDR_geoLayoutStateModel
 #define HDR_geoLayoutStateModel
 
-
 #include "utilsEvents.h"
 
 namespace geo 

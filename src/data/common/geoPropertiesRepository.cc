@@ -1,5 +1,7 @@
 #include "geoPropertiesRepository.h"
+
 #include "geoLayoutStateModel.h"
+
 #include "utilsException.h"
 #include "utilsString.h"
 #include "utilsAssert.h"
