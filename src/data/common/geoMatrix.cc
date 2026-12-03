@@ -1,5 +1,7 @@
 #include "geoMatrix.h"
+
 #include "geoTrans.h"
+
 #include "utilsString.h"
 
 #include <sstream>

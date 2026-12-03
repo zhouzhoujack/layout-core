@@ -1,7 +1,6 @@
 #ifndef HDR_geoManager
 #define HDR_geoManager
 
-
 #include "utilsTypeTraits.h"
 
 #include <vector>
