@@ -1,7 +1,6 @@
 #ifndef HDR_geoUserObject
 #define HDR_geoUserObject
 
-
 #include "geoTypes.h"
 #include "geoPoint.h"
 #include "geoTrans.h"

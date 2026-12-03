@@ -1,7 +1,6 @@
 #ifndef HDR_geoCellMapping
 #define HDR_geoCellMapping
 
-
 #include "geoTypes.h"
 
 #include <map>

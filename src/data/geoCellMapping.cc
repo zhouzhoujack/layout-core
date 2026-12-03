@@ -1,7 +1,9 @@
+#include "geoCellMapping.h"
+
 #include "geoLayout.h"
 #include "geoCellGraphUtils.h"
-#include "geoCellMapping.h"
 #include "geoLayoutUtils.h"
+
 #include "utilsLog.h"
 #include "utilsTimer.h"
 

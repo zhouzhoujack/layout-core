@@ -1,13 +1,12 @@
 #ifndef HDR_geoShapes
 #define HDR_geoShapes
 
-
 #include "geoObject.h"
 #include "geoStatic.h"
-#include "geoManager.h"
 #include "geoLayer.h"
 #include "geoPropertiesRepository.h"
 #include "geoShape.h"
+
 #include "utilsVector.h"
 #include "utilsUtils.h"
 

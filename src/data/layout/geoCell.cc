@@ -1,7 +1,9 @@
 #include "geoCell.h"
+
 #include "geoLayout.h"
 #include "geoManager.h"
 #include "geoBox.h"
+
 #include "geoPCellVariant.h"
 #include "geoLayoutUtils.h"
 #include "geoLayerMapping.h"

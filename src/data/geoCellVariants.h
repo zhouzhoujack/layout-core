@@ -1,11 +1,9 @@
 #ifndef HDR_geoCellVariants
 #define HDR_geoCellVariants
 
-
 #include "geoTrans.h"
 #include "geoLayout.h"
 
-#include <memory>
 
 namespace geo
 {
