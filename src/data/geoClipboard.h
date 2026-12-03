@@ -1,7 +1,6 @@
 #ifndef HDR_geoClipboard
 #define HDR_geoClipboard
 
-
 #include <vector>
 
 namespace geo

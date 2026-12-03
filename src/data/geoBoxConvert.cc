@@ -1,5 +1,5 @@
-
 #include "geoBoxConvert.h"
+
 #include "geoCell.h"
 
 namespace geo
