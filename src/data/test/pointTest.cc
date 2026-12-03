@@ -1,7 +1,7 @@
 // ===========================================================================
 // geo::point 单元测试
 //
-// 只依赖 data 模块自己的头（geoTypeDef.h / dataTypes.h / geoPoint.h），
+// 只依赖 data 模块自己的头（geoTypes.h / geoTypeDef.h / geoPoint.h），
 // 刻意不碰 geo::vector —— 那属于 geo 层，data 不应该反向依赖。
 // ===========================================================================
 
@@ -32,7 +32,7 @@ TEST(PointTest, ConstructionAndAccessors)
 
 TEST(PointTest, ConvertingConstructorRounds)
 {
-    // double -> int32_t 走 point_traits<int32_t>::rounded（四舍五入，远离零）
+    // double -> int32_t 走 coord_traits<int32_t>::rounded（四舍五入，远离零）
     const geo::Point a(1.4, 1.6);
     EXPECT_EQ(1, a.x());
     EXPECT_EQ(2, a.y());
@@ -96,7 +96,7 @@ TEST(PointTest, LessOperatorSortsByYThenX)
 
 TEST(PointTest, FuzzyComparisonForDoubleCoordinates)
 {
-    // point_traits<double>::equal 的容差是 1e-5
+    // coord_traits<double>::equal 的容差是 1e-5
     const geo::DPoint a(1.0, 2.0);
     const geo::DPoint b(1.0 + 1e-7, 2.0 - 1e-7);
     const geo::DPoint c(1.0 + 1e-3, 2.0);

@@ -1,7 +1,6 @@
 #ifndef HDR_geoVector
 #define HDR_geoVector
 
-
 #include "geoTypes.h"
 
 #include "utilsString.h"

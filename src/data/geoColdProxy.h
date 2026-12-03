@@ -1,7 +1,6 @@
 #ifndef HDR_geoColdProxy
 #define HDR_geoColdProxy
 
-
 #include "geoTypes.h"
 #include "geoCell.h"
 

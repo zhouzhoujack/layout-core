@@ -1,7 +1,6 @@
 #ifndef HDR_geoObject
 #define HDR_geoObject
 
-
 #include "geoManager.h"
 
 namespace geo
