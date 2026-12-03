@@ -1,7 +1,7 @@
 #ifndef HDR_geoPoint
 #define HDR_geoPoint
 
-#include "dataTypes.h"
+#include "geoTypes.h"
 
 #include "utilsString.h"
 #include "utilsVector.h"
@@ -19,7 +19,7 @@ class point
 {
 public:
   typedef C coord_type;
-  typedef geo::point_traits<C> coord_traits;
+  typedef geo::coord_traits<C> coord_traits;
   typedef geo::vector<C> vector_type;
   typedef typename coord_traits::distance_type distance_type; 
   typedef typename coord_traits::area_type area_type; 

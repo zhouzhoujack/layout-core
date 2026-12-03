@@ -1,7 +1,6 @@
 #ifndef HDR_geoStream
 #define HDR_geoStream
 
-
 #include "geoSaveLayoutOptions.h"
 #include "geoLoadLayoutOptions.h"
 
@@ -10,7 +9,6 @@
 #include "utilsXMLWriter.h"
 
 #include <string>
-#include <vector>
 
 namespace geo
 {

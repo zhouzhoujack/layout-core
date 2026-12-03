@@ -1,15 +1,12 @@
 #ifndef HDR_geoTrans
 #define HDR_geoTrans
 
-
 #include "geoPoint.h"
-
 #include "geoVector.h"
 #include "geoMatrix.h"
 
 #include "utilsString.h"
 #include "utilsAssert.h"
-
 
 namespace geo {
   class Extractor;

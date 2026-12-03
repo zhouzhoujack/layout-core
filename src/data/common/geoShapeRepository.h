@@ -1,7 +1,6 @@
 #ifndef HDR_geoShapeRepository
 #define HDR_geoShapeRepository
 
-
 #include "geoObjectTag.h"
 #include "geoTrans.h"
 #include "geoBox.h"

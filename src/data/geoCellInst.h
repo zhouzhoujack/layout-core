@@ -1,7 +1,6 @@
 #ifndef HDR_geoCellInst
 #define HDR_geoCellInst
 
-
 #include "geoBox.h"
 
 namespace geo

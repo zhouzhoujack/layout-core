@@ -1,7 +1,6 @@
 #ifndef HDR_geoMatrix
 #define HDR_geoMatrix
 
-
 #include "geoVector.h"
 #include "geoPoint.h"
 

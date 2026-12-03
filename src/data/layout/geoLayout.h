@@ -1,14 +1,15 @@
 #ifndef HDR_geoLayout
 #define HDR_geoLayout
 
-#include "geoArray.h"
-#include "geoPropertiesRepository.h"
 #include "geoObject.h"
 #include "geoText.h"
 #include "geoCell.h"
+#include "geoArray.h"
+#include "geoMetaInfo.h"
+
+#include "geoPropertiesRepository.h"
 #include "geoLayoutStateModel.h"
 #include "geoLayerProperties.h"
-#include "geoMetaInfo.h"
 #include "geoCellInst.h"
 
 #include "utilsException.h"

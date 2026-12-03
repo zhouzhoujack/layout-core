@@ -1,7 +1,6 @@
 #ifndef HDR_geoText
 #define HDR_geoText
 
-
 #include "geoTypes.h"
 #include "geoPoint.h"
 #include "geoBox.h"

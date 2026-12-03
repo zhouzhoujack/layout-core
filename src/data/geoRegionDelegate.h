@@ -1,7 +1,6 @@
 #ifndef HDR_geoRegionDelegate
 #define HDR_geoRegionDelegate
 
-
 #include "geoPolygon.h"
 #include "geoEdges.h"
 #include "geoTexts.h"

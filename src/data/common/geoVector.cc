@@ -5,30 +5,30 @@
 
 namespace {
 
-  template <class C>
-  bool _test_extractor_impl (geo::Extractor &ex, geo::vector<C> &p)
-  {
-    //  TODO: this is not really a "test": we should move back if we did not
-    //  receive a ",".
-    C x = 0;
-    if (ex.try_read (x)) {
-      ex.expect (",");
-      C y = 0;
-      ex.read (y);
-      p = geo::vector<C> (x, y);
-      return true;
-    } else {
-      return false;
-    }
+template <class C>
+bool _test_extractor_impl (geo::Extractor &ex, geo::vector<C> &p)
+{
+  //  TODO: this is not really a "test": we should move back if we did not
+  //  receive a ",".
+  C x = 0;
+  if (ex.try_read (x)) {
+    ex.expect (",");
+    C y = 0;
+    ex.read (y);
+    p = geo::vector<C> (x, y);
+    return true;
+  } else {
+    return false;
   }
+}
 
-  template <class C>
-  void _extractor_impl (geo::Extractor &ex, geo::vector<C> &p)
-  {
-    if (! _test_extractor_impl (ex, p)) {
-      ex.error (geo::to_string (tr ("Expected a vector specification")));
-    }
+template <class C>
+void _extractor_impl (geo::Extractor &ex, geo::vector<C> &p)
+{
+  if (! _test_extractor_impl (ex, p)) {
+    ex.error (geo::to_string (tr ("Expected a vector specification")));
   }
+}
 
 }
 
