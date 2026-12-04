@@ -1,4 +1,5 @@
 #include "geoLayerProperties.h"
+
 #include "geoStreamLayers.h"
 
 namespace geo

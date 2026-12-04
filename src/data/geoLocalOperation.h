@@ -1,7 +1,6 @@
 #ifndef HDR_geoLocalOperation
 #define HDR_geoLocalOperation
 
-
 #include "geoLayout.h"
 #include "geoEdgeBoolean.h"
 

@@ -1,7 +1,6 @@
 #ifndef HDR_geoSaveLayoutOptions
 #define HDR_geoSaveLayoutOptions
 
-
 #include <string>
 #include <set>
 

@@ -1,7 +1,6 @@
 #ifndef HDR_geoPolygonTools
 #define HDR_geoPolygonTools
 
-
 #include "geoPolygon.h"
 #include "geoText.h"
 

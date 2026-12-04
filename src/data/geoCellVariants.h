@@ -4,7 +4,6 @@
 #include "geoTrans.h"
 #include "geoLayout.h"
 
-
 namespace geo
 {
 

@@ -1,10 +1,6 @@
 #ifndef HDR_geoShape
 #define HDR_geoShape
 
-
-#include "utilsException.h"
-#include "utilsReuseVector.h"
-
 #include "geoManager.h"
 #include "geoPolygon.h"
 #include "geoPath.h"
@@ -16,6 +12,9 @@
 #include "geoUserObject.h"
 #include "geoArray.h"
 #include "geoObjectWithProperties.h"
+
+#include "utilsException.h"
+#include "utilsReuseVector.h"
 
 #include <set>
 
