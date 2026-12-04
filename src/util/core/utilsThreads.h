@@ -4,7 +4,6 @@
 #include "utilsCommon.h"
 
 #include <limits>
-
 #include <QMutex>
 #include <QWaitCondition>
 #include <QThread>
