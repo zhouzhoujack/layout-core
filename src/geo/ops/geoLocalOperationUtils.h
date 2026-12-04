@@ -1,10 +1,10 @@
 #ifndef HDR_geoLocalOperationUtils
 #define HDR_geoLocalOperationUtils
 
-
 #include "geoLayout.h"
 #include "geoPolygonGenerators.h"
 #include "geoHash.h"
+
 #include "utilsThreads.h"
 
 #include <unordered_set>

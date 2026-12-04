@@ -1,4 +1,5 @@
 #include "geoInit.h"
+
 #include "geoPlugin.h"
 
 #include "utilsException.h"
@@ -6,14 +7,9 @@
 #include "utilsString.h"
 #include "utilsFileUtils.h"
 #include "utilsGlobPattern.h"
-
 #include "utilsGLog.h"
 
-#ifdef _WIN32
-#  include <windows.h>
-#else
-#  include <dlfcn.h>
-#endif
+#include <dlfcn.h>
 
 #include <set>
 #include <cstdio>
@@ -41,26 +37,12 @@ static PluginDescriptor load_plugin (const std::string &pp)
   dbp_init_func_t init_func = 0;
   static const char *init_func_name = "dbp_init";
 
-#if defined(_WIN32)
-
-  //  there is no "dlopen" on mingw, so we need to emulate it.
-  HINSTANCE handle = LoadLibraryW (geo::to_wstring (pp).c_str ());
-  if (! handle) {
-    throw geo::Exception (geo::to_string (tr ("Unable to load plugin: %s with error message: %s ")), pp, GetLastError ());
-    return desc;
-  }
-  init_func = reinterpret_cast<dbp_init_func_t> (GetProcAddress (handle, init_func_name));
-
-#else
-
   void *handle;
   handle = dlopen (geo::string_to_system (pp).c_str (), RTLD_LAZY);
   if (! handle) {
     throw geo::Exception (geo::to_string (tr ("Unable to load plugin: %s")), pp);
   }
   init_func = reinterpret_cast<dbp_init_func_t> (dlsym (handle, init_func_name));
-
-#endif
 
   //  If present, call the initialization function to fetch some details from the plugin
   if (init_func) {
@@ -109,10 +91,7 @@ void init (const std::vector<std::string> &_paths)
     std::vector<std::string> ee = geo::dir_entries (pp, true, false);
 
     geo::GlobPattern pattern;
-#if defined(_WIN32)
-    pattern.set_case_sensitive (false);
-    pattern = std::string ("*.dll");
-#elif defined(__APPLE__)
+#if defined(__APPLE__)
     pattern = std::string ("*.dylib");
 #else
     pattern = std::string ("*.so");

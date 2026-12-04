@@ -25,15 +25,10 @@ struct DbPlugin
  */
 typedef void (*dbp_init_func_t) (const char **version, const char **description);
 
-# if defined _WIN32 || defined __CYGWIN__
-#   define DBP_PUBLIC __declspec(dllexport)
+# if __GNUC__ >= 4 || defined(__clang__)
+#   define DBP_PUBLIC __attribute__ ((visibility ("default")))
 # else
-#   if __GNUC__ >= 4 || defined(__clang__)
-#     define DBP_PUBLIC __attribute__ ((visibility ("default")))
-#   else
-#     define DBP_PUBLIC
-#   endif
-
+#   define DBP_PUBLIC
 # endif
 
 #define DECLARE_DB_PLUGIN(desc) \

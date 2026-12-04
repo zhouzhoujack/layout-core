@@ -1,7 +1,6 @@
 #ifndef HDR_geoAsIfFlatEdgePairs
 #define HDR_geoAsIfFlatEdgePairs
 
-
 #include "geoEdgePairsDelegate.h"
 
 namespace geo {

@@ -1,7 +1,6 @@
 #ifndef HDR_geoOriginalLayerTexts
 #define HDR_geoOriginalLayerTexts
 
-
 #include "geoAsIfFlatTexts.h"
 #include "geoShapes.h"
 #include "geoRecursiveShapeIterator.h"

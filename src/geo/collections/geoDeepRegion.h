@@ -1,7 +1,6 @@
 #ifndef HDR_geoDeepRegion
 #define HDR_geoDeepRegion
 
-
 #include "geoMutableRegion.h"
 #include "geoDeepShapeStore.h"
 

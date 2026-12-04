@@ -1,6 +1,8 @@
 #include "geoLayoutQuery.h"
+
 #include "geoCellGraphUtils.h"
 #include "geoStreamLayers.h"
+
 #include "utilsAssert.h"
 #include "utilsString.h"
 #include "utilsGlobPattern.h"

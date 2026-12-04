@@ -6,6 +6,7 @@
 #include "geoBoxTree.h"
 #include "geoCell.h"
 #include "geoInstElement.h"
+
 #include "utilsEquivalenceClusters.h"
 #include "utilsAssert.h"
 

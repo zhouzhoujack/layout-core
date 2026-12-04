@@ -1,7 +1,6 @@
 #ifndef HDR_geoShapeProcessor
 #define HDR_geoShapeProcessor
 
-
 #include "geoTypes.h"
 #include "geoEdge.h"
 #include "geoPolygonGenerators.h"

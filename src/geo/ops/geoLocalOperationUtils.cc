@@ -1,4 +1,5 @@
 #include "geoLocalOperationUtils.h"
+
 #include "geoPolygonTools.h"
 
 namespace geo
