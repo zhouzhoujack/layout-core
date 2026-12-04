@@ -3,6 +3,7 @@
 
 #include "geoShapes.h"
 #include "geoShapeFlags.h"
+
 #include <type_traits>
 
 namespace geo

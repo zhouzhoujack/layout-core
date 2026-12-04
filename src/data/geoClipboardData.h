@@ -1,7 +1,6 @@
 #ifndef HDR_geoClipboardData
 #define HDR_geoClipboardData
 
-
 #include "geoLayout.h"
 #include "geoLayoutUtils.h"
 

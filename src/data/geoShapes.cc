@@ -1,10 +1,9 @@
 #include "geoShapes.h"
 
 #include "geoShape.h"
+#include "geoShapes2.h"
 
 #include "geoShapeRepository.h"
-
-#include "geoShapes2.h"
 #include "geoTrans.h"
 #include "geoUserObject.h"
 #include "geoLayout.h"

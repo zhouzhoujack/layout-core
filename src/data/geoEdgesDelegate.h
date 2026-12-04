@@ -1,7 +1,6 @@
 #ifndef HDR_geoEdgesDelegate
 #define HDR_geoEdgesDelegate
 
-
 #include "geoEdge.h"
 #include "geoEdgePairs.h"
 #include "geoEdgePairRelations.h"

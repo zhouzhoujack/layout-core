@@ -1,7 +1,6 @@
 #ifndef HDR_geoInstElement
 #define HDR_geoInstElement
 
-
 #include "geoLayout.h"
 
 namespace geo {
