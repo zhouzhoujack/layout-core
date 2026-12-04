@@ -1,6 +1,6 @@
 #include "geoHershey.h"
-#include "utilsInternational.h"
 
+#include "utilsInternational.h"
 
 namespace geo
 {

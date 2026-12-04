@@ -1,13 +1,15 @@
 #ifndef HDR_geoEdgesDelegate
 #define HDR_geoEdgesDelegate
 
+#include "geoHash.h"
 #include "geoEdge.h"
 #include "geoEdgePairs.h"
+
 #include "geoEdgePairRelations.h"
 #include "geoShapeCollection.h"
 #include "geoShapeCollectionUtils.h"
 #include "geoGenericShapeIterator.h"
-#include "geoHash.h"
+
 
 #include <list>
 #include <unordered_set>

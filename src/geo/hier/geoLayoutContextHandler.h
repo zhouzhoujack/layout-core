@@ -1,8 +1,9 @@
 #ifndef HDR_geoLayoutContextHandler
 #define HDR_geoLayoutContextHandler
 
-#include "utilsExpression.h"
 #include "geoLayout.h"
+
+#include "utilsExpression.h"
 
 namespace geo
 {

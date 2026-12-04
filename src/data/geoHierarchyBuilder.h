@@ -1,7 +1,6 @@
 #ifndef HDR_geoHierarchyBuilder
 #define HDR_geoHierarchyBuilder
 
-
 #include "geoRecursiveShapeIterator.h"
 #include "geoLayout.h"
 

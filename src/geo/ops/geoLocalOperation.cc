@@ -7,6 +7,7 @@
 #include "geoPolygonTools.h"
 #include "geoLocalOperationUtils.h"
 #include "geoEdgeBoolean.h"
+
 #include "utilsLog.h"
 #include "utilsTimer.h"
 #include "utilsInternational.h"
