@@ -1,8 +1,8 @@
 #include "geoLibraryManager.h"
+
 #include "geoLibrary.h"
 #include "geoColdProxy.h"
 
-#include "utilsAssert.h"
 #include "utilsStaticObjects.h"
 #include "utilsClassRegistry.h"
 

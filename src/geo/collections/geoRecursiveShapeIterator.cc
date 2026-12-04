@@ -1,6 +1,8 @@
 #include "geoRecursiveShapeIterator.h"
+
 #include "geoRegion.h"
 #include "geoEdgeProcessor.h"
+
 #include "utilsProgress.h"
 
 namespace geo

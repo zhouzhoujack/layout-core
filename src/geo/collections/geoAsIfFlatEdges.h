@@ -4,11 +4,7 @@
 #include "geoBoxScanner.h"
 #include "geoEdgesDelegate.h"
 #include "geoEdgeBoolean.h"
-#include "geoBoxScanner.h"
 #include "geoPolygonTools.h"
-
-#include <map>
-#include <vector>
 
 namespace geo {
 

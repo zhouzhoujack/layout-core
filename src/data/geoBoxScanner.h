@@ -5,12 +5,16 @@
 
 #include "utilsProgress.h"
 
-#include <list>
-#include <vector>
-#include <map>
-#include <set>
+#include <algorithm>
 #include <functional>
+#include <iterator>
+#include <list>
+#include <map>
 #include <memory>
+#include <set>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace geo
 {

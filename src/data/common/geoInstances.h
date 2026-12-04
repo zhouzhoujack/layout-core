@@ -4,7 +4,6 @@
 #include "geoCellInst.h"
 #include "geoManager.h"
 
-#include "geoStatic.h"
 #include "geoBoxTree.h"
 #include "geoBoxConvert.h"
 #include "geoArray.h"

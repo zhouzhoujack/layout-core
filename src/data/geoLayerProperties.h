@@ -1,7 +1,6 @@
 #ifndef HDR_geoLayerProperties
 #define HDR_geoLayerProperties
 
-
 #include "utilsString.h"
 #include "utilsTypeTraits.h"
 

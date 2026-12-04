@@ -1,11 +1,11 @@
 #ifndef HDR_geoPolygonGenerators
 #define HDR_geoPolygonGenerators
 
-
 #include "geoTypes.h"
 #include "geoEdge.h"
-#include "geoEdgeProcessor.h"
 #include "geoPolygon.h"
+
+#include "geoEdgeProcessor.h"
 
 #include <vector>
 

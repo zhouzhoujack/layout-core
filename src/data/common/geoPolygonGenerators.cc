@@ -4,10 +4,6 @@
 #include <deque>
 #include <memory>
 
-#if 0
-#define DEBUG_POLYGON_GENERATOR
-#endif
-
 namespace geo
 {
 

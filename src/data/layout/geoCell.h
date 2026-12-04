@@ -6,10 +6,11 @@
 #include "geoBox.h"
 #include "geoBoxTree.h"
 #include "geoBoxConvert.h"
-#include "geoShape.h"
-#include "geoShapes.h"
 #include "geoCellInst.h"
 #include "geoArray.h"
+
+#include "geoShape.h"
+#include "geoShapes.h"
 
 #include "utilsTypeTraits.h"
 #include "utilsVector.h"

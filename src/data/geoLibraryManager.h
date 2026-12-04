@@ -1,8 +1,8 @@
 #ifndef HDR_geoLibraryManager
 #define HDR_geoLibraryManager
 
-
 #include "geoTypes.h"
+
 #include "utilsClassRegistry.h"
 #include "utilsEvents.h"
 

@@ -1,18 +1,14 @@
 #include "geoEdgeProcessor.h"
+
 #include "geoPolygonGenerators.h"
 #include "geoLayout.h"
+
 #include "utilsTimer.h"
 #include "utilsProgress.h"
 
 #include <vector>
 #include <deque>
 #include <memory>
-
-#if 0
-#define DEBUG_MERGEOP
-#define DEBUG_BOOLEAN
-#define DEBUG_EDGE_PROCESSOR
-#endif
 
 // #define DEBUG_SIZE_INTERMEDIATE
 

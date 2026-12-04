@@ -2,6 +2,7 @@
 #define HDR_geoLayerMapping
 
 #include <map>
+#include <vector>
 
 namespace geo
 {

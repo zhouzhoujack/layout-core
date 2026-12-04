@@ -1,6 +1,8 @@
 #include "geoRegionUtils.h"
+
 #include "geoPolygonTools.h"
 #include "geoEdgeBoolean.h"
+
 #include "utilsSelect.h"
 
 namespace geo

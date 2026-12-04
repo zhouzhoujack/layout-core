@@ -1,9 +1,9 @@
 #ifndef HDR_geoRecursiveShapeIterator
 #define HDR_geoRecursiveShapeIterator
 
-
 #include "geoLayout.h"
 #include "geoInstElement.h"
+
 #include "utilsAssert.h"
 
 #include <map>

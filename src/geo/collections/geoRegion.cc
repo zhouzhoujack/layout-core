@@ -1,4 +1,5 @@
 #include "geoRegion.h"
+
 #include "geoRegionUtils.h"
 #include "geoOriginalLayerRegion.h"
 #include "geoEmptyRegion.h"
@@ -8,6 +9,7 @@
 #include "geoFlatEdges.h"
 #include "geoPolygonTools.h"
 #include "geoCompoundOperation.h"
+
 #include "utilsGlobPattern.h"
 
 namespace geo
