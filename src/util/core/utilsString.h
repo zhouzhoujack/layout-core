@@ -2,14 +2,14 @@
 #define HDR_utilsString
 
 #include "utilsCommon.h"
+#include "utilsException.h"
+#include "utilsVariant.h"
 
 #include <string>
 #include <stdexcept>
 #include <stdint.h>
 #include <stdarg.h>
 
-#include "utilsException.h"
-#include "utilsVariant.h"
 
 class QImage;
 

@@ -1,4 +1,5 @@
 #include "utilsGlobPattern.h"
+
 #include "utilsString.h"
 
 #include <cstring>

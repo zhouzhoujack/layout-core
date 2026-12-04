@@ -2,7 +2,6 @@
 #define HDR_utilsLog
 
 #include "utilsCommon.h"
-
 #include "utilsString.h"
 #include "utilsThreads.h"
 #include "utilsObjectCollection.h"

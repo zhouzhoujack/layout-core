@@ -1,4 +1,3 @@
-
 #ifndef HDR_utilsAlgorithm
 #define HDR_utilsAlgorithm
 
