@@ -2,6 +2,7 @@
 #define HDR_utilsVector
 
 #include <vector>
+
 #include "utilsTypeTraits.h"
 
 namespace geo 
