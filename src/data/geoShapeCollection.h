@@ -2,6 +2,7 @@
 #define HDR_geoShapeCollection
 
 #include "geoDeepShapeStore.h"
+
 #include "utilsUniqueId.h"
 
 namespace geo

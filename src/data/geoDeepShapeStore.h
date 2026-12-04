@@ -1,13 +1,13 @@
 #ifndef HDR_geoDeepShapeStore
 #define HDR_geoDeepShapeStore
 
+#include "geoLayout.h"
+#include "geoRecursiveShapeIterator.h"
+#include "geoHierarchyBuilder.h"
 
 #include "utilsObject.h"
 #include "utilsStableVector.h"
 #include "utilsThreads.h"
-#include "geoLayout.h"
-#include "geoRecursiveShapeIterator.h"
-#include "geoHierarchyBuilder.h"
 
 #include <set>
 #include <map>

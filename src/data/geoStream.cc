@@ -1,8 +1,7 @@
 #include "geoStream.h"
+
 #include "utilsClassRegistry.h"
 #include "utilsXMLParser.h"
-
-#include <string.h>
 
 namespace geo
 {

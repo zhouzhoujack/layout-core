@@ -1,11 +1,11 @@
 #ifndef HDR_geoStreamLayers
 #define HDR_geoStreamLayers
 
+#include "geoLayerProperties.h"
+
 #include "utilsException.h"
 #include "utilsIntervalMap.h"
 #include "utilsString.h"
-
-#include "geoLayerProperties.h"
 
 #include <map>
 #include <limits>

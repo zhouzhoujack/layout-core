@@ -1,6 +1,7 @@
-
 #include "geoPolygonTools.h"
+
 #include "geoPolygonGenerators.h"
+
 #include "utilsLog.h"
 
 #include <algorithm>

@@ -2,7 +2,6 @@
 #define HDR_geoShapes
 
 #include "geoObject.h"
-#include "geoStatic.h"
 #include "geoLayer.h"
 #include "geoPropertiesRepository.h"
 #include "geoShape.h"
