@@ -1,4 +1,3 @@
-
 #include "geoEdgePairRelations.h"
 
 #include <algorithm>
