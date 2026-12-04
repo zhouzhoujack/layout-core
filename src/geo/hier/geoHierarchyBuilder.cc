@@ -1,5 +1,7 @@
-#include "geoRecursiveShapeIterator.h"
 #include "geoHierarchyBuilder.h"
+
+#include "geoRecursiveShapeIterator.h"
+
 #include "geoClip.h"
 #include "geoRegion.h"
 #include "geoPolygonTools.h"

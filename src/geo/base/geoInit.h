@@ -1,7 +1,6 @@
 #ifndef HDR_geoInit
 #define HDR_geoInit
 
-
 #include <string>
 #include <list>
 #include <vector>

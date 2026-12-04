@@ -1,7 +1,6 @@
 #ifndef HDR_geoDeepEdges
 #define HDR_geoDeepEdges
 
-
 #include "geoMutableEdges.h"
 #include "geoDeepShapeStore.h"
 #include "geoEdgeBoolean.h"

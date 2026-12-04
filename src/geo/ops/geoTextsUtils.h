@@ -4,6 +4,7 @@
 #include "geoTexts.h"
 #include "geoBoxScanner.h"
 #include "geoPolygonTools.h"
+
 #include "utilsGlobPattern.h"
 #include "utilsSelect.h"
 

@@ -1,10 +1,10 @@
 #ifndef HDR_geoHierProcessor
 #define HDR_geoHierProcessor
 
-
 #include "geoLayout.h"
 #include "geoLocalOperation.h"
 #include "geoGenericShapeIterator.h"
+
 #include "utilsThreadedWorkers.h"
 #include "utilsProgress.h"
 
