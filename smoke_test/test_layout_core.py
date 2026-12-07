@@ -43,6 +43,16 @@ def test_shape_counts(sample_gds):
     assert sum(counts.values()) == 3
 
 
+def test_read_layout(sample_gds):
+    layout = layout_core.read_layout(str(sample_gds))
+
+    assert layout.dbu == pytest.approx(0.001)
+    assert layout.cells == 1
+    assert layout.layers == 2
+    assert layout.cell_names == ["TOP"]
+    assert set(layout.layer_info) == {"1/0", "2/0"}
+
+
 def test_shape_counts_missing_cell_returns_empty(sample_gds):
     assert layout_core.shape_counts(str(sample_gds), "NO_SUCH_CELL") == {}
 

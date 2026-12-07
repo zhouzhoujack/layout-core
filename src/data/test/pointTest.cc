@@ -1,14 +1,10 @@
-// ===========================================================================
-// geo::point 单元测试
-//
-// 只依赖 data 模块自己的头（geoTypes.h / geoTypeDef.h / geoPoint.h），
-// 刻意不碰 geo::vector —— 那属于 geo 层，data 不应该反向依赖。
-// ===========================================================================
-
 #include "geoPoint.h"
 
 #include <toolkit/lkGLog.h>
 #include <gtest/gtest.h>
+
+// -------------------------------------------------------------------------------------
+//  geoPoint unit tests
 
 TEST(PointTest, DefaultConstruction)
 {
