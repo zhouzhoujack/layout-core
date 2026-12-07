@@ -34,6 +34,23 @@ PYBIND11_MODULE(layout_core, m)
   m.def ("write_sample", &layout_core_detail::write_sample, py::arg ("path"),
          "写出示例版图（1/0 两个方块，2/0 一个方块）");
 
+  py::class_<layout_core_detail::PyLayout> (m, "Layout", "已读入的版图")
+    .def_property_readonly ("path", &layout_core_detail::PyLayout::path,
+                            "源文件路径")
+    .def_property_readonly ("dbu", &layout_core_detail::PyLayout::dbu,
+                            "数据库单位（micron / dbu）")
+    .def_property_readonly ("cells", &layout_core_detail::PyLayout::cells,
+                            "单元数量")
+    .def_property_readonly ("layers", &layout_core_detail::PyLayout::layers,
+                            "层数量")
+    .def_property_readonly ("cell_names", &layout_core_detail::PyLayout::cell_names,
+                            "所有单元名（list[str]）")
+    .def_property_readonly ("layer_info", &layout_core_detail::PyLayout::layer_info,
+                            "所有层的属性描述（list[str]）");
+
+  m.def ("read_layout", &layout_core_detail::read_layout, py::arg ("path"),
+         "读入版图（GDS2 / OASIS 自动识别），返回 Layout 对象");
+
   m.def ("layout_info", &layout_core_detail::layout_info, py::arg ("path"),
          "读入版图，返回 cells / layers / dbu / top / layer_info");
 

@@ -34,6 +34,41 @@ namespace layout_core_detail
 {
 
 // ---------------------------------------------------------------------------
+// PyLayout：持有读入后的 geo::Layout
+// ---------------------------------------------------------------------------
+PyLayout::PyLayout (const std::string &path)
+  : m_path (path)
+{
+  geo::InputStream stream (path);
+  geo::Reader reader (stream);
+  geo::LoadLayoutOptions options;
+  reader.read (m_layout, options);
+}
+
+py::list PyLayout::cell_names () const
+{
+  py::list names;
+  for (geo::cell_index_type c = 0; c < m_layout.cells (); ++c) {
+    names.append (std::string (m_layout.cell_name (c)));
+  }
+  return names;
+}
+
+py::list PyLayout::layer_info () const
+{
+  py::list info;
+  for (unsigned int l = 0; l < m_layout.layers (); ++l) {
+    info.append (m_layout.get_properties (l).to_string ());
+  }
+  return info;
+}
+
+std::unique_ptr<PyLayout> read_layout (const std::string &path)
+{
+  return std::unique_ptr<PyLayout> (new PyLayout (path));
+}
+
+// ---------------------------------------------------------------------------
 // 写出示例版图：1/0 两个方块，2/0 一个方块（同 demo/demoCase.cpp 第 1 步）
 // ---------------------------------------------------------------------------
 void write_sample (const std::string &path)
